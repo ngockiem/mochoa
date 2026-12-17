@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MỘC HOA — Hoa sự kiện &amp; Mùa hoa (Mobile)</title>
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+  <link rel="apple-touch-icon" href="../../images/favicon.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFDF9',
+        'sage-green': '#A5AE98',
+        'deep-olive': '#59634F',
+        'dusty-rose': '#D8B9B4',
+        'charcoal': '#292A26',
+        'light-primary': '#414B38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#59634F',
+        'light-on-primary-container': '#FFFDF9',
+        'light-secondary': '#59614E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6CE',
+        'light-on-secondary-container': '#2A3322',
+        'light-tertiary': '#59433F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8B9B4',
+        'light-on-tertiary-container': '#281714',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F6F0',
+        'light-on-background': '#292A26',
+        'light-surface': '#F8F6F0',
+        'light-surface-dim': '#EAE7DF',
+        'light-surface-bright': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFDF9',
+        'light-surface-container-low': '#F3F0E8',
+        'light-surface-container': '#EDE9DF',
+        'light-surface-container-high': '#E6E2D6',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#292A26',
+        'light-surface-variant': '#E2E3D9',
+        'light-on-surface-variant': '#454840',
+        'light-outline': '#757870',
+        'light-outline-variant': '#C8C6C1',
+        'light-inverse-surface': '#292A26',
+        'light-inverse-on-surface': '#F8F6F0',
+        'light-inverse-primary': '#BFCAB2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '700ms',
+        'surface-enter': '350ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Dancing+Script:wght@500;600&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-headline { font-family: 'Baloo 2', sans-serif !important; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog#mobile-menu-dialog {
+      transform: translateX(100%);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    dialog#mobile-menu-dialog.is-open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    dialog#mobile-menu-dialog::backdrop {
+      background: rgba(33, 35, 30, 0);
+      backdrop-filter: blur(0px);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    dialog#mobile-menu-dialog.is-open::backdrop {
+      background: rgba(33, 35, 30, 0.42);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased selection:bg-sage-green/30 selection:text-charcoal">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- SECTION 01: COMPACT MOBILE HEADER -->
+    <header class="sticky top-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-b border-light-outline-variant/60">
+      <div class="px-gutter-lg h-16 flex items-center justify-between">
+        <a href="../home-mobile/ElanFloraHomeMobile.html" class="inline-flex items-center gap-1.5 font-headline text-headline-sm tracking-wider text-charcoal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm">MỘC HOA</span>
+        </a>
+
+        <div class="flex items-center gap-1">
+          <a href="../cart-mobile/MocHoaCartMobile.html" aria-label="Giỏ hàng" class="relative w-10 h-10 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="absolute top-1.5 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <button type="button" onclick="openMobileMenu()" aria-label="Mở menu" class="w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SECTION 02: EVENTS EDITORIAL HEADER -->
+      <section class="bg-warm-ivory px-gutter-lg pt-gutter-xl pb-gutter-2xl border-b border-light-outline-variant/50 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-gutter-xs mb-gutter-sm">
+          <a href="../home-mobile/ElanFloraHomeMobile.html" class="font-label text-label-md text-light-on-surface-variant">Trang chủ</a>
+          <span class="text-light-outline-variant">/</span>
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest">Hoa sự kiện</span>
+        </div>
+        <h1 data-design-text-token="display-xl-mobile" class="font-headline text-display-xl-mobile text-charcoal text-balance">
+          Dịch vụ trang trí hoa sự kiện
+        </h1>
+        <svg viewBox="0 0 360 36" fill="none" aria-hidden="true" class="w-56 h-8 my-gutter-xs text-light-primary">
+          <path d="M12 19 C48 11, 88 26, 134 18 C144 16, 152 17, 158 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <path d="M348 19 C312 11, 272 26, 226 18 C216 16, 208 17, 202 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <circle cx="171" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="189" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="180" cy="16" r="6" fill="#D8B9B4"></circle>
+        </svg>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Thiết kế và thi công hoa tươi cho các dịp đặc biệt
+        </p>
+
+        <div class="w-full flex flex-col gap-gutter-sm mt-gutter-lg">
+          <button type="button" onclick="openEventModal(&#39;Tư vấn trang trí sự kiện&#39;)" class="w-full bg-light-primary text-light-on-primary py-3.5 rounded-sm font-label text-label-lg">
+            Trao đổi về sự kiện của bạn
+          </button>
+          <a href="#seasonal" class="w-full inline-flex items-center justify-center border border-light-primary text-light-primary py-3.5 rounded-sm font-label text-label-lg">
+            Khám phá mùa hoa
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 03: EVENT DECORATION SERVICES -->
+      <section id="services" class="bg-soft-white px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-widest">DỊCH VỤ CHUYÊN BIỆT</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal text-balance">
+            Gói trang trí theo từng không gian
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Lọc dịch vụ sự kiện">
+          <button type="button" onclick="filterServices(&#39;all&#39;)" data-service-tab="all" class="service-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Tất cả dịch vụ</button>
+          <button type="button" onclick="filterServices(&#39;wedding&#39;)" data-service-tab="wedding" class="service-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-warm-ivory text-charcoal border border-light-outline-variant">Tiệc cưới &amp; Gia tiên</button>
+          <button type="button" onclick="filterServices(&#39;corporate&#39;)" data-service-tab="corporate" class="service-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-warm-ivory text-charcoal border border-light-outline-variant">Doanh nghiệp &amp; Khai trương</button>
+          <button type="button" onclick="filterServices(&#39;private&#39;)" data-service-tab="private" class="service-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-warm-ivory text-charcoal border border-light-outline-variant">Tiệc riêng &amp; Không gian</button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-lg">
+          <article data-service-cat="wedding" class="service-card bg-warm-ivory border border-light-outline-variant/60 rounded-xs overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHHCg_Ir0cj_dZ-cEtb0dYtS9uf1CHWc5U-b9U3mh-VwegE-7y9wJq3aE1zxymDmheFSlWzMk7KKS_KRv4DDfKNmefLopjpYzlk3TVONzP_Fclxvjp1M2j9oXAnlWyOc6dHv69ZU9YGH76IGQsXN4f_ouyG7_tvrzTVDfFEOz_GVMh6H-T0oYKi7VSMuzr51UTK6Nu0O9ZBeSs0mUEUtKS8l2OTkNu6yj87ERePgLhaK8gyKo7-hL8idhJ" alt="Hoa cưới &amp; Không gian tiệc" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">TIỆC CƯỚI NGHỆ THUẬT</span>
+                <h3 class="font-headline text-headline-sm text-charcoal">Hoa cưới &amp; Không gian tiệc</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Thiết kế cổng hoa tự nhiên, lối đi sân khấu, hoa bàn tiệc dài và hoa cầm tay cô dâu.</p>
+                <ul class="flex flex-col gap-1 pt-gutter-xs font-body text-body-sm text-charcoal">
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Cổng hoa &amp; backdrop chụp ảnh</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Hoa bàn Gallery, bàn tiệc &amp; nến sáp ong</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Hoa cầm tay cô dâu &amp; hoa cài áo</li>
+                </ul>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase block">Ngân sách</span>
+                  <span class="font-title text-title-md text-light-primary tabular-nums">Từ 18.000.000đ</span>
+                </div>
+                <button type="button" onclick="openEventModal(&#39;Hoa cưới &amp; Không gian tiệc&#39;)" class="bg-light-primary text-light-on-primary px-gutter-lg py-2.5 rounded-sm font-label text-label-md shrink-0">Nhận báo giá</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-service-cat="wedding" class="service-card bg-warm-ivory border border-light-outline-variant/60 rounded-xs overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWOD_1VtffzLcQxKsSFp8Dqb8cf2lh4lGEuDRlivdNgsaiBQeXbmVLBM7obUs6Vlb-WbAedzRkDAKUUnfRPQGZsVnQBVJkJnvy0xwZJMW54S75PI9ufqOXOCDDA2_AKRhkVKfHQrFDFzHJM5JiCo1XZPyVZB3b7NJezk3VP_uMCntPbDKy_pa_bxgYtWZgK7KC-Cl9v_gdSLhiPnCmqSSYVQUX9x2zSnF_lAPFikierYz5s-hFFq3cv676" alt="Trang trí bàn gia tiên" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">LỄ GIA TIÊN</span>
+                <h3 class="font-headline text-headline-sm text-charcoal">Trang trí bàn gia tiên</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Nét trang nghiêm truyền thống Việt Nam cùng sắc hoa sen, hoa lan và hồng kem thanh nhã.</p>
+                <ul class="flex flex-col gap-1 pt-gutter-xs font-body text-body-sm text-charcoal">
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Cặp bình hoa bàn thờ &amp; chữ hỷ thủ công</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Hoa bàn hai họ, bộ ấm trà &amp; trầu cau</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Cổng hoa chào khách trước nhà</li>
+                </ul>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase block">Ngân sách</span>
+                  <span class="font-title text-title-md text-light-primary tabular-nums">Từ 9.500.000đ</span>
+                </div>
+                <button type="button" onclick="openEventModal(&#39;Trang trí bàn gia tiên&#39;)" class="bg-light-primary text-light-on-primary px-gutter-lg py-2.5 rounded-sm font-label text-label-md shrink-0">Nhận báo giá</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-service-cat="corporate" class="service-card bg-warm-ivory border border-light-outline-variant/60 rounded-xs overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzSkfsB5ik7N4tjdDL4eK7PWuD5QEGwLLcT7ywcrFoyLjO-BvJnWYZbpo1yaNnrQ1xa0zwVrsYnynMNmYZl-C9-wcPab9KvIw0M0Vg97PoVjwTNNNjLzewsUDmZDKzQrBYd6YpmGk6NbvQByKC4qtXPLNfXnoi-s9DcvWsx0OO5ZaIFNbC_L8oVSTc6x9VZuMtPEPXbXIZGrSo5EF4M7OjiSYMCtvW_0MA4yL8JW1LTsY-jYxgUDUq3xEJTrk" alt="Hội thảo &amp; Ra mắt thương hiệu" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">SỰ KIỆN DOANH NGHIỆP</span>
+                <h3 class="font-headline text-headline-sm text-charcoal">Hội thảo &amp; Ra mắt thương hiệu</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Phối hoa theo bộ nhận diện thương hiệu cho lễ khai trương, họp báo và hội nghị khách hàng.</p>
+                <ul class="flex flex-col gap-1 pt-gutter-xs font-body text-body-sm text-charcoal">
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Cụm hoa backdrop &amp; bục phát biểu</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Kệ hoa khai trương kiến trúc hiện đại</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Quà hoa mini &amp; xuất hóa đơn VAT</li>
+                </ul>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase block">Ngân sách</span>
+                  <span class="font-title text-title-md text-light-primary tabular-nums">Từ 8.500.000đ</span>
+                </div>
+                <button type="button" onclick="openEventModal(&#39;Hội thảo &amp; Ra mắt thương hiệu&#39;)" class="bg-light-primary text-light-on-primary px-gutter-lg py-2.5 rounded-sm font-label text-label-md shrink-0">Nhận báo giá</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-service-cat="private" class="service-card bg-warm-ivory border border-light-outline-variant/60 rounded-xs overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAf0ABjR67xXRBA93iseidZ20CkKtS9kqJlq-aS8zeXjtO9tS9FPzPWg4co_S4-hItGC2McDOrGZbLsjueR9htFiQ0_cIP_1-0h9uQGMdTPsyLVNgrkQ9wt--ktv2Z70c5FFY6YFlFtJTcmsdwwd0XJz430N7Z3Sx0zmhzs8UxrlanygEPVNgeQqAIzPW9n-RYQ_Ugdj75PYhUNlHOCWOLstmO_pnOC0xujovz7T_BHC55WCMuUluuV9lg" alt="Tiệc tối &amp; Hoa định kỳ tuần" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">TIỆC RIÊNG &amp; BOUTIQUE</span>
+                <h3 class="font-headline text-headline-sm text-charcoal">Tiệc tối &amp; Hoa định kỳ tuần</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Bày trí bàn tiệc thân mật hoặc cung cấp hoa cắm bình gốm thay mới mỗi tuần cho không gian.</p>
+                <ul class="flex flex-col gap-1 pt-gutter-xs font-body text-body-sm text-charcoal">
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Hoa chạy dọc bàn tiệc &amp; bình hoa thấp</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Gói thay hoa tươi 1–2 lần/tuần</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"></span>Miễn phí bình gốm Bát Tràng</li>
+                </ul>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase block">Ngân sách</span>
+                  <span class="font-title text-title-md text-light-primary tabular-nums">Từ 4.500.000đ</span>
+                </div>
+                <button type="button" onclick="openEventModal(&#39;Tiệc tối &amp; Hoa định kỳ tuần&#39;)" class="bg-light-primary text-light-on-primary px-gutter-lg py-2.5 rounded-sm font-label text-label-md shrink-0">Nhận báo giá</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 04: PORTFOLIO BENTO -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant/50 px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest">PORTFOLIO SỰ KIỆN</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal">
+            Những không gian đã cùng kiến tạo
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Từ lễ cưới sân vườn tại Thảo Điền đến lễ gia tiên ở Thủ Đức và sự kiện thương hiệu tại TP.HCM.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="col-span-2 aspect-[16/10] overflow-hidden rounded-xs bg-light-surface-container relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBbQKZmNPfEvNWYSgSqcmRFfdPkvBFDuh0nMRyqAbC6W55uLxITi7c584JDLxozgCkD8aSFjFZQ_Uu0OoXrJ9I4-iCbHuXteEt0O4yL_ia0eORx2FlJdNOvCTiP-PPE2AzgGaEvy4wO3eToc8OJBEvDiSoy0Gw6aGrXUzioQAT4mtbxv1VFkJjzsbOPeo_ZmK39hUzArAarRneEmbycTb1BDko1l57tuO5Sltaprh__YKJeMFe" alt="Cổng hoa cưới sân vườn tại Thảo Điền" class="w-full h-full object-cover">
+            <span class="absolute bottom-2.5 left-2.5 bg-soft-white/95 text-charcoal px-2.5 py-1 rounded-xs font-label text-label-sm">Tiệc cưới sân vườn · Thảo Điền</span>
+          </div>
+          <div class="aspect-square overflow-hidden rounded-xs bg-light-surface-container relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0ukl9O14Xe_2YpcCTJ0kOygvUfy6T9X9hvmfuzweJuORNyoguoASWyJsXRTFiSHdVSd4-Wg3Mr3lyKqhEanDvFvCM4hXOOOKth4r7qf4n2OVRnI52OnZpV8XjoF4Ni0M2oZjLh7Z7JHDlQAMjW616yUJyXsMRR_qMwMy_zGkqAAM7-AhJnlbNlc5crDdbkLHfzj_yiLdJB6tYs2UTx60eGu3dvrpW14yZglvDvte0nMYkLgHs8w" alt="Trang trí hoa lễ gia tiên" class="w-full h-full object-cover">
+            <span class="absolute bottom-2 left-2 bg-soft-white/95 text-charcoal px-2 py-0.5 rounded-xs font-label text-label-sm">Lễ gia tiên</span>
+          </div>
+          <div class="aspect-square overflow-hidden rounded-xs bg-light-surface-container relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMAByzwG-Ko_rxAvq1zDwWPxuTZZYZVp0heFQlXHiCZHa3kjXnH61_e2JpgxYyLAnaO5_fMiAYfkwtPTlz-uRtnxMxRBEXqfp3tsIArTqDH2aQUtVwFJ_bZa_g-_O9PVWB-5oQOMaHcVZMp2MVJ-NCLZwPctoorpiciLuFKi27kxAu0reMTaoJT30ZvUD4PYBjplv__JqWgsZzgmJcych7wph7oerTIfCXlVpMLw4lRVNjK2eu_Q" alt="Kệ hoa khai trương showroom" class="w-full h-full object-cover">
+            <span class="absolute bottom-2 left-2 bg-soft-white/95 text-charcoal px-2 py-0.5 rounded-xs font-label text-label-sm">Khai trương</span>
+          </div>
+          <div class="col-span-2 aspect-[16/9] overflow-hidden rounded-xs bg-light-surface-container relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFns41SuzUPgGfX6H1MrP13rUO4tXeoPidw7ZwKD7GDt8ribs13kLCGPLgO3qIcXQvgcvzrdL5Mq6HcGTMX6J-GRO_MbEV1VPTZd4o2EvcobGTDmyRoycTmp3EDuHwZpqYVW7jaR0CjuNjhfz5RYJ6jARkUiNQC8EebjnA3cn4m94mLdZqDSeHTX57jCm1_IOdQbY8vZ9AU_VOCrq7fTxP3N3ZztXaVMwHYvibUwVghe2C9uRK" alt="Bàn tiệc cưới ấm cúng" class="w-full h-full object-cover">
+            <span class="absolute bottom-2.5 left-2.5 bg-soft-white/95 text-charcoal px-2.5 py-1 rounded-xs font-label text-label-sm">Tiệc tối thân mật · Phú Mỹ Hưng</span>
+          </div>
+          <div class="aspect-square overflow-hidden rounded-xs bg-light-surface-container relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf7rqkRS--8u-_I2NbyWYCCXamyAnwjmoVoEOYEr6T4fcyU0OUdWmQS71HxSuBEQd3ve6Vd2ukVftO5nI-1tuo3igLIVogpvCL4mDPnfULpj83iJRDlZ1NDzf7k6tMAU8oJ9h7PmsL9vc_ZBem6R_tw2nyH0YhKmNLiQ7vqX9UX4fbZaWcJ8zV9otviDKXl-2dqlupWd-XepV1oyyexTPAyh888ek_K4XD8w5Nfhmead9J07Dncw" alt="Hoa sự kiện thương hiệu" class="w-full h-full object-cover">
+            <span class="absolute bottom-2 left-2 bg-soft-white/95 text-charcoal px-2 py-0.5 rounded-xs font-label text-label-sm">Ra mắt · Q.1</span>
+          </div>
+          <div class="aspect-square overflow-hidden rounded-xs bg-light-surface-container relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdlqz1UJ1YeR0r7YnTh6iqH9PMiGQVM8gR5ozzTxNIiLc7YkO57JvniCMx6J2Fe9up4AvFT_zofMBBSxWJlDl1J_i_ddk3DbNtqe8hlrA8LwPvzlsMIZARAsilqQt7gLgnYTDQXOpC_Xk5ky1L1DS_dszpzJs4ql0D7MowNYXonRCPdLzq8qgSeTF1yiaoKt-c13a4reQ8lzZmjg6awxp6lSOccXPoRwUUB4fuX-mDPbtcTqfrpA" alt="Hoa cưới cầm tay cô dâu" class="w-full h-full object-cover">
+            <span class="absolute bottom-2 left-2 bg-soft-white/95 text-charcoal px-2 py-0.5 rounded-xs font-label text-label-sm">Hoa cô dâu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: 4-STEP COLLABORATION PROCESS -->
+      <section class="bg-soft-white px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest block mb-1">QUY TRÌNH ĐỒNG HÀNH</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal">Từ ý tưởng đến ngày sự kiện</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+            <span class="font-mono text-mono-sm text-light-primary">01 · KHẢO SÁT</span>
+            <h3 class="font-title text-title-md text-charcoal mt-1">Trao đổi &amp; Khảo sát</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Lắng nghe mong muốn, ánh sáng không gian và ngân sách dự kiến.</p>
+          </div>
+          <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+            <span class="font-mono text-mono-sm text-light-primary">02 · THIẾT KẾ</span>
+            <h3 class="font-title text-title-md text-charcoal mt-1">Bảng màu &amp; Phác thảo</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Gửi moodboard loài hoa theo mùa, phối cảnh và báo giá chi tiết.</p>
+          </div>
+          <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+            <span class="font-mono text-mono-sm text-light-primary">03 · CHUẨN BỊ</span>
+            <h3 class="font-title text-title-md text-charcoal mt-1">Tuyển hoa &amp; Thi công</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Hoa Đà Lạt &amp; nhập khẩu dưỡng thủy 24 giờ trước khi thi công tại chỗ.</p>
+          </div>
+          <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+            <span class="font-mono text-mono-sm text-light-primary">04 · BÀN GIAO</span>
+            <h3 class="font-title text-title-md text-charcoal mt-1">Hoàn thiện đúng giờ</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Kiểm tra từng góc ảnh, dọn dẹp sạch sẽ và thu dọn sau sự kiện.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: SEASONAL FLOWERS (DARK) -->
+      <section id="seasonal" class="bg-charcoal text-warm-ivory px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg scroll-mt-16">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-sage-green uppercase tracking-widest">MÙA HOA TẠI MỘC HOA</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-soft-white">Nhịp điệu bốn mùa hoa</h2>
+          <p class="font-body text-body-sm text-warm-ivory/75">Mỗi mùa mang đến những loài hoa nở rộ nhất về sắc hương và độ bền.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Chọn mùa hoa">
+          <button type="button" onclick="selectSeason(&#39;spring&#39;)" data-season-tab="spring" class="season-tab px-gutter-md py-2 rounded-full font-label text-label-sm border border-warm-ivory/25 text-warm-ivory/85">Xuân (T1–3)</button>
+          <button type="button" onclick="selectSeason(&#39;summer&#39;)" data-season-tab="summer" class="season-tab px-gutter-md py-2 rounded-full font-label text-label-sm border border-warm-ivory/25 text-warm-ivory/85">Hạ (T4–6)</button>
+          <button type="button" onclick="selectSeason(&#39;autumn&#39;)" data-season-tab="autumn" class="season-tab px-gutter-md py-2 rounded-full font-label text-label-sm border border-warm-ivory/25 text-warm-ivory/85">Thu (T7–9)</button>
+          <button type="button" onclick="selectSeason(&#39;winter&#39;)" data-season-tab="winter" class="season-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-warm-ivory text-charcoal border border-warm-ivory">Đông (T10–12)</button>
+        </div>
+
+        <div class="aspect-[4/3] overflow-hidden rounded-xs bg-light-surface-container">
+          <img id="season-main-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBnLIQk9G5M4R1Yt9zwibQLnBYUMjMZMCSwMq0q_jveosgKEIMuIF3oUrrCrzqYvCYYNmbxwLtWpb2AixpEHo_vwUMnOHiRIr6AuUcUTaITz9IkcbAptOYwVrHhsKHpKu9F_bjTi_U7e4K3I-CMM9eqrVcFMmE6DtdlO3mRsorbQCVCy_FDPcFXu9m8cUqNRQQEr1juxGRgPN-9MSOOPoMywCHi_eG9chdHHgjKV8LnOpM_MLssFb52EbUH9Xk" alt="Bộ sưu tập hoa theo mùa" class="w-full h-full object-cover">
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span id="season-eyebrow" class="font-label text-label-sm text-sage-green uppercase tracking-widest">MÙA ĐÔNG · THÁNG 10 – 12</span>
+          <h3 id="season-title" class="font-headline text-headline-sm text-soft-white">Sắc kem trầm ấm &amp; hồng tro giao mùa</h3>
+          <p id="season-desc" class="font-body text-body-sm text-warm-ivory/80 text-pretty">
+            Sự kết hợp giữa hoa hellebore màu kem sữa, hồng Ecuador, scabiosa hồng tro và lá ô liu — tôn vinh vẻ đẹp tĩnh lặng của ngày cuối năm.
+          </p>
+          <div class="grid grid-cols-2 gap-gutter-md py-gutter-md border-y border-warm-ivory/15">
+            <div>
+              <span class="font-label text-label-sm text-sage-green uppercase">Hoa chủ đạo</span>
+              <p id="season-blooms" class="font-body text-body-sm text-soft-white mt-0.5">Hellebore, Hồng Ecuador</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-sage-green uppercase">Bảng màu</span>
+              <p id="season-palette" class="font-body text-body-sm text-soft-white mt-0.5">Kem sữa, Hồng tro, Ô liu</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-sage-green uppercase">Độ bền</span>
+              <p id="season-longevity" class="font-body text-body-sm text-soft-white mt-0.5">Tươi 5–7 ngày</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-sage-green uppercase">Không gian</span>
+              <p id="season-usage" class="font-body text-body-sm text-soft-white mt-0.5">Tiệc tối, Lễ cưới trong nhà</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-soft-white border-t border-light-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg pb-24">
+      <div class="inline-flex items-center gap-1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+          <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-charcoal tracking-wider">MỘC HOA</span>
+      </div>
+      <div class="border-t border-light-outline-variant/50 pt-gutter-md flex flex-col gap-1">
+        <p class="font-body text-body-sm text-charcoal">42 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ĐT: 028 3898 6688 · Zalo: 090 123 4567</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">© 2026 MỘC HOA</p>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE BAR -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-t border-light-outline-variant px-gutter-lg py-3 flex items-center gap-gutter-sm">
+      <button type="button" onclick="openEventModal(&#39;Tư vấn trang trí sự kiện&#39;)" class="flex-1 bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">
+        Nhận báo giá sự kiện
+      </button>
+      <button type="button" onclick="showToast(&#39;Đang kết nối Zalo tư vấn sự kiện MỘC HOA (090 123 4567)...&#39;)" class="px-gutter-lg py-3 border border-light-primary text-charcoal rounded-sm font-label text-label-md">
+        Zalo
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <dialog id="mobile-menu-dialog" class="bg-soft-white text-charcoal p-gutter-xl m-0 ml-auto h-full max-h-[884px] w-4/5 max-w-xs" data-stitch-vh="max-h-[884px]===max-h-screen">
+    <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+      <span class="font-headline text-headline-sm text-charcoal">MỘC HOA</span>
+      <button type="button" onclick="closeMobileMenu()" aria-label="Đóng menu" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="../home-mobile/ElanFloraHomeMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Trang chủ</a>
+      <a href="../shop-mobile/MocHoaShopMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Cửa hàng hoa</a>
+      <a href="#services" onclick="closeMobileMenu()" class="font-title text-title-lg text-light-primary">Hoa sự kiện</a>
+      <a href="../about-mobile/MocHoaAboutMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Về chúng tôi</a>
+      <a href="../cart-mobile/MocHoaCartMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Giỏ hàng &amp; Thanh toán</a>
+      <a href="../about-mobile/MocHoaAboutMobile.html#visit" onclick="closeMobileMenu()" class="mt-gutter-sm inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">Liên hệ &amp; Ghé thăm</a>
+    </nav>
+  </dialog>
+
+  <!-- EVENT MODAL -->
+  <dialog id="event-dialog" class="bg-soft-white text-charcoal p-gutter-lg rounded-sm max-w-sm w-full backdrop:bg-charcoal/40">
+    <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+      <h2 class="font-headline text-headline-sm">Tư vấn sự kiện</h2>
+      <button type="button" onclick="document.getElementById(&#39;event-dialog&#39;).close()" aria-label="Đóng"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form onsubmit="submitEventConsultation(event)" class="pt-gutter-md flex flex-col gap-gutter-sm">
+      <input id="ev-name" type="text" required placeholder="Họ tên của bạn" class="bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-sm">
+      <input id="ev-phone" type="tel" required placeholder="Số điện thoại / Zalo" class="bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-sm">
+      <input id="ev-type" type="text" value="Hoa cưới &amp; Không gian tiệc" class="bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-sm">
+      <textarea rows="3" placeholder="Địa điểm &amp; tông màu mong muốn..." class="bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-sm"></textarea>
+      <button type="submit" class="w-full bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-lg">Gửi yêu cầu</button>
+    </form>
+  </dialog>
+
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-20 left-4 right-4 z-50 bg-soft-white text-charcoal border border-light-outline-variant rounded-sm shadow-lg p-gutter-md font-body text-body-sm"></div>
+
+  <script data-stitch-original-script="d647c92630352219===../../images/shop_peony_silk.jpg|||8452adb6e6fbadd6===../../images/shop_vn_lotus_std.jpg|||60ea3c2e97f6d6f8===../../images/shop_vn_daisy_std.jpg|||87d73535bab0d837===../../images/seasonal_collection.jpg">
+    const SEASONS = {
+      spring: {
+        eyebrow: 'MÙA XUÂN · THÁNG 1 – 3',
+        title: 'Sắc xuân đào thắm & mẫu đơn',
+        desc: 'Đào bích, hoa mẫu đơn phấn, thủy tiên và cành tuyết mai — mang hơi thở tươi mới cho lễ tân niên và tiệc cưới mùa xuân.',
+        blooms: 'Mẫu đơn, Đào bích, Tuyết mai',
+        palette: 'Hồng phấn, Trắng sứ, Xanh non',
+        longevity: 'Tươi 5–6 ngày',
+        usage: 'Tân niên, Tiệc cưới đầu năm',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnbSGisIkNPnVOvU9-La2VhLJ7ADEhb5s6ZZ7B-9ubwpD-yvfJP-2rEktmofxIHodKPhFIiM2r3oSo_bDW96yOZQNRdGi0Z8FBnjoZ1r6nSHusRAZZLd1jLaVSdaZfAf33reZrgW0A6YYuS-3-rLHXiDv0T3xQwixzsQhGP9cVKJWMs0GJHLe0Lz7rgvofDWvAhmlDjriDpPp-8DIALGk5FAusvEYBb9NMA782khkvNuWkLd5JN6bAAw'
+      },
+      summer: {
+        eyebrow: 'MÙA HẠ · THÁNG 4 – 6',
+        title: 'Nắng hạ cùng sen hồng & tú cầu',
+        desc: 'Sen hồng Đồng Tháp thanh khiết kết hợp cẩm tú cầu xanh dịu mắt — lý tưởng cho lễ gia tiên mùa hạ và tiệc sân vườn.',
+        blooms: 'Sen Đồng Tháp, Cẩm tú cầu',
+        palette: 'Hồng sen, Xanh dịu, Trắng kem',
+        longevity: 'Bền nhiệt 4–5 ngày',
+        usage: 'Lễ gia tiên, Tiệc sân vườn',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLn-7rQudDynSUkrTYj-erEh8_n1HBmh9G4HxoOZsG5nCmeViRtDweWmhMAUkzGctsht5DqT-K0ejlqMnH-uczwh-9YYZKmP8Xi-8ro0ppx9Nl6tgseyJXwAC_2P_DiLN83mLB1yWYR11Q2yEXklhokXATdVMCe7V5sAoCZDVY_4LegqwCHvJLWebCnSyU5B9YlRrAGO4grCV0IdDDG0etiILiOdWlrcNrJbl42BxkYeWcU1b09HbdJwOa'
+      },
+      autumn: {
+        eyebrow: 'MÙA THU · THÁNG 7 – 9',
+        title: 'Mùa thu dịu êm với cúc họa mi',
+        desc: 'Cúc họa mi Đà Lạt tinh khôi đan xen thạch thảo tím nhạt và cỏ lau mềm mại cho những buổi tiệc tối ấm cúng.',
+        blooms: 'Cúc họa mi, Thạch thảo, Cỏ lau',
+        palette: 'Trắng tinh khôi, Tím khói, Vàng rơm',
+        longevity: 'Tươi 5–7 ngày',
+        usage: 'Tiệc kỷ niệm, Boutique',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAa6_lae5ydU68ydwF3kUFIWHbQSaakiWVnnroIshXZRAThkob_BgOiFhadWXtB8BIDuA9XWj5w_oypYTTdsxSM82OOaaElMMLi_T6T_MHRIpr7uTwn7ipkF7nEVBnc4Egtru9g9sgF42BQFfKPUMXnZUD2fHfhVFmc2h5qCJAQozPGgK9VKWOaTv3uKOSaaqnOefih5LeTBfHF1YgcbsBnxogrOKhX6PeIRtljlmJCftLu7wi164p1mDep'
+      },
+      winter: {
+        eyebrow: 'MÙA ĐÔNG · THÁNG 10 – 12',
+        title: 'Sắc kem trầm ấm & hồng tro giao mùa',
+        desc: 'Sự kết hợp giữa hoa hellebore màu kem sữa, hồng Ecuador, scabiosa hồng tro và lá ô liu — tôn vinh vẻ đẹp tĩnh lặng của ngày cuối năm.',
+        blooms: 'Hellebore, Hồng Ecuador',
+        palette: 'Kem sữa, Hồng tro, Ô liu',
+        longevity: 'Tươi 5–7 ngày',
+        usage: 'Tiệc tối, Lễ cưới trong nhà',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBnLIQk9G5M4R1Yt9zwibQLnBYUMjMZMCSwMq0q_jveosgKEIMuIF3oUrrCrzqYvCYYNmbxwLtWpb2AixpEHo_vwUMnOHiRIr6AuUcUTaITz9IkcbAptOYwVrHhsKHpKu9F_bjTi_U7e4K3I-CMM9eqrVcFMmE6DtdlO3mRsorbQCVCy_FDPcFXu9m8cUqNRQQEr1juxGRgPN-9MSOOPoMywCHi_eG9chdHHgjKV8LnOpM_MLssFb52EbUH9Xk'
+      }
+    };
+
+    function selectSeason(key) {
+      const s = SEASONS[key];
+      if (!s) return;
+      document.getElementById('season-eyebrow').textContent = s.eyebrow;
+      document.getElementById('season-title').textContent = s.title;
+      document.getElementById('season-desc').textContent = s.desc;
+      document.getElementById('season-blooms').textContent = s.blooms;
+      document.getElementById('season-palette').textContent = s.palette;
+      document.getElementById('season-longevity').textContent = s.longevity;
+      document.getElementById('season-usage').textContent = s.usage;
+      document.getElementById('season-main-img').src = s.img;
+
+      document.querySelectorAll('.season-tab').forEach(tab => {
+        const active = tab.getAttribute('data-season-tab') === key;
+        tab.className = active
+          ? 'season-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-warm-ivory text-charcoal border border-warm-ivory'
+          : 'season-tab px-gutter-md py-2 rounded-full font-label text-label-sm border border-warm-ivory/25 text-warm-ivory/85';
+      });
+    }
+
+    function filterServices(cat) {
+      document.querySelectorAll('.service-tab').forEach(btn => {
+        const active = btn.getAttribute('data-service-tab') === cat;
+        btn.className = active
+          ? 'service-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary'
+          : 'service-tab px-gutter-md py-2 rounded-full font-label text-label-sm bg-warm-ivory text-charcoal border border-light-outline-variant';
+      });
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-service-cat') !== cat);
+      });
+    }
+
+    function openEventModal(label) {
+      const input = document.getElementById('ev-type');
+      if (input && label) input.value = label;
+      document.getElementById('event-dialog').showModal();
+    }
+
+    function submitEventConsultation(e) {
+      e.preventDefault();
+      document.getElementById('event-dialog').close();
+      showToast('Đã ghi nhận yêu cầu tư vấn! MỘC HOA sẽ liên hệ qua Zalo trong 30 phút.');
+    }
+
+    function openMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      if (!dlg.open) dlg.showModal();
+      requestAnimationFrame(() => dlg.classList.add('is-open'));
+    }
+    function closeMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      dlg.classList.remove('is-open');
+      setTimeout(() => { if (dlg.open) dlg.close(); }, 320);
+    }
+    document.getElementById('mobile-menu-dialog').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeMobileMenu();
+    });
+    document.getElementById('mobile-menu-dialog').addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+    }
+  
+    function scrollToPageTop() {
+      const startY = window.scrollY;
+      if (startY <= 0) return;
+      const duration = 680;
+      let startTime = null;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        const progress = Math.min((ts - startTime) / duration, 1);
+        window.scrollTo(0, startY * (1 - easeInOutCubic(progress)));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    (function initPageTop() {
+      const btn = document.getElementById('page-top-btn');
+      if (!btn) return;
+      const toggle = () => {
+        if (window.scrollY > 240) {
+          btn.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+          btn.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        }
+      };
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
+    })();
+</script>
+  <!-- PAGE TOP BUTTON -->
+  <button id="page-top-btn" type="button" onclick="scrollToPageTop()" aria-label="Lên đầu trang" title="Lên đầu trang" class="fixed bottom-20 right-4 z-40 w-10 h-10 rounded-full bg-soft-white/95 backdrop-blur-md text-light-primary border border-light-outline-variant shadow-md flex items-center justify-center opacity-0 translate-y-3 pointer-events-none hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-all duration-300">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+  </button>
+
+
+</body></html>

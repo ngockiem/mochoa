@@ -1,0 +1,787 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MỘC HOA — Giỏ hàng &amp; Thanh toán (Mobile)</title>
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+  <link rel="apple-touch-icon" href="../../images/favicon.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFDF9',
+        'sage-green': '#A5AE98',
+        'deep-olive': '#59634F',
+        'dusty-rose': '#D8B9B4',
+        'charcoal': '#292A26',
+        'light-primary': '#414B38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#59634F',
+        'light-on-primary-container': '#FFFDF9',
+        'light-secondary': '#59614E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6CE',
+        'light-on-secondary-container': '#2A3322',
+        'light-tertiary': '#59433F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8B9B4',
+        'light-on-tertiary-container': '#281714',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F6F0',
+        'light-on-background': '#292A26',
+        'light-surface': '#F8F6F0',
+        'light-surface-dim': '#EAE7DF',
+        'light-surface-bright': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFDF9',
+        'light-surface-container-low': '#F3F0E8',
+        'light-surface-container': '#EDE9DF',
+        'light-surface-container-high': '#E6E2D6',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#292A26',
+        'light-surface-variant': '#E2E3D9',
+        'light-on-surface-variant': '#454840',
+        'light-outline': '#757870',
+        'light-outline-variant': '#C8C6C1',
+        'light-inverse-surface': '#292A26',
+        'light-inverse-on-surface': '#F8F6F0',
+        'light-inverse-primary': '#BFCAB2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '700ms',
+        'surface-enter': '350ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Dancing+Script:wght@500;600&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-headline { font-family: 'Baloo 2', sans-serif !important; }
+    .font-handwriting { font-family: 'Dancing Script', cursive; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .custom-dropdown { position: relative; }
+    .custom-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.985);
+      transform-origin: top center;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.22s;
+    }
+    .custom-dropdown.is-open .custom-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .custom-dropdown.is-open .custom-dropdown-chevron {
+      transform: rotate(180deg);
+    }
+    dialog#mobile-menu-dialog {
+      transform: translateX(100%);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    dialog#mobile-menu-dialog.is-open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    dialog#mobile-menu-dialog::backdrop {
+      background: rgba(33, 35, 30, 0);
+      backdrop-filter: blur(0px);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    dialog#mobile-menu-dialog.is-open::backdrop {
+      background: rgba(33, 35, 30, 0.42);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased selection:bg-sage-green/30 selection:text-charcoal">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- SECTION 01: COMPACT MOBILE HEADER -->
+    <header class="sticky top-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-b border-light-outline-variant/60">
+      <div class="px-gutter-lg h-16 flex items-center justify-between">
+        <a href="../home-mobile/ElanFloraHomeMobile.html" class="inline-flex items-center gap-1.5 font-headline text-headline-sm tracking-wider text-charcoal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm">MỘC HOA</span>
+        </a>
+
+        <div class="flex items-center gap-1">
+          <a href="#cart-section" aria-label="Giỏ hàng" class="relative w-10 h-10 inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-badge" class="absolute top-1.5 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <button type="button" onclick="openMobileMenu()" aria-label="Mở menu" class="w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SECTION 02: HERO HEADER -->
+      <section class="bg-warm-ivory px-gutter-lg pt-gutter-xl pb-gutter-xl border-b border-light-outline-variant/50 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-gutter-xs mb-gutter-sm">
+          <a href="../home-mobile/ElanFloraHomeMobile.html" class="font-label text-label-md text-light-on-surface-variant">Trang chủ</a>
+          <span class="text-light-outline-variant">/</span>
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest">Giỏ hàng &amp; Thanh toán</span>
+        </div>
+        <h1 data-design-text-token="display-xl-mobile" class="font-headline text-display-xl-mobile text-charcoal text-balance">
+          Giỏ hàng &amp; Thanh toán
+        </h1>
+        <svg viewBox="0 0 360 36" fill="none" aria-hidden="true" class="w-56 h-8 my-gutter-xs text-light-primary">
+          <path d="M12 19 C48 11, 88 26, 134 18 C144 16, 152 17, 158 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <path d="M348 19 C312 11, 272 26, 226 18 C216 16, 208 17, 202 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <circle cx="171" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="189" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="180" cy="16" r="6" fill="#D8B9B4"></circle>
+        </svg>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Kiểm tra bó hoa đã chọn, viết lời nhắn và hoàn tất thông tin giao nhận, thanh toán.
+        </p>
+      </section>
+
+      <!-- SECTION 03: CHECKOUT WORKSPACE -->
+      <section id="cart-section" class="px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Order Confirmation -->
+        <div id="order-confirmation" hidden class="bg-light-secondary-container/60 border border-light-primary/40 rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">Đặt hoa thành công · Mã đơn MH-2026-8421</span>
+              <h2 class="font-headline text-headline-sm text-charcoal">MỘC HOA đã tiếp nhận đơn hoa của bạn</h2>
+              <p id="confirm-details" class="font-body text-body-sm text-light-on-surface-variant text-pretty"></p>
+            </div>
+          </div>
+          <a href="../shop-mobile/MocHoaShopMobile.html" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">
+            Tiếp tục xem hoa
+          </a>
+        </div>
+
+        <form id="checkout-form" class="flex flex-col gap-gutter-lg">
+          <!-- 1. THÔNG TIN GIAO NHẬN -->
+          <div class="bg-soft-white border border-light-outline-variant/60 rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant/50">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-charcoal">Thông tin giao nhận</h2>
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm text-light-on-surface-variant">
+                <input type="checkbox" id="same-as-buyer" onchange="syncRecipientFromBuyer(this.checked)" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+                <span>Tôi là người nhận hoa</span>
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <label for="buyer-name" class="font-label text-label-md text-charcoal block mb-1">Họ tên người đặt *</label>
+                <input id="buyer-name" type="text" required placeholder="Nguyễn Minh Anh" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal placeholder:text-light-outline">
+              </div>
+              <div>
+                <label for="buyer-phone" class="font-label text-label-md text-charcoal block mb-1">Số điện thoại / Zalo *</label>
+                <input id="buyer-phone" type="tel" required placeholder="090 123 4567" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal placeholder:text-light-outline tabular-nums">
+              </div>
+              <div>
+                <label for="recipient-name" class="font-label text-label-md text-charcoal block mb-1">Tên người nhận hoa *</label>
+                <input id="recipient-name" type="text" required placeholder="Trần Thảo Vy" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal placeholder:text-light-outline">
+              </div>
+              <div>
+                <label for="recipient-phone" class="font-label text-label-md text-charcoal block mb-1">Số điện thoại người nhận *</label>
+                <input id="recipient-phone" type="tel" required placeholder="091 234 5678" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal placeholder:text-light-outline tabular-nums">
+              </div>
+              <div>
+                <label for="delivery-address" class="font-label text-label-md text-charcoal block mb-1">Địa chỉ giao hoa chi tiết *</label>
+                <input id="delivery-address" type="text" required placeholder="Số nhà, tên đường, phường/xã, TP. Hồ Chí Minh" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal placeholder:text-light-outline">
+                <label class="mt-2 inline-flex items-center gap-gutter-xs cursor-pointer font-body text-body-sm text-light-on-surface-variant">
+                  <input type="checkbox" id="outside-thuduc" onchange="recalculate()" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+                  <span>Ngoài phường Thủ Đức (+35.000đ phí giao hoa)</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="custom-dropdown min-w-0" id="date-dropdown">
+                  <label for="date-trigger" class="font-label text-label-md text-charcoal block mb-1">Ngày giao hoa *</label>
+                  <input type="hidden" id="delivery-date" value="2026-12-16">
+                  <button type="button" id="date-trigger" onclick="toggleDropdown(&#39;date-dropdown&#39;)" class="w-full min-w-0 bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-sm text-charcoal flex items-center justify-between gap-1">
+                    <span id="date-display" class="tabular-nums truncate">16/12/2026</span>
+                    <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">calendar_today</span>
+                  </button>
+                  <div id="date-menu" class="custom-dropdown-menu left-0 w-72 bg-soft-white border border-light-outline-variant rounded-sm shadow-lg p-gutter-md">
+                    <div class="flex items-center justify-between mb-gutter-sm">
+                      <button type="button" onclick="changeCalMonth(-1)" aria-label="Tháng trước" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-charcoal">
+                        <span class="material-symbols-outlined text-title-md">chevron_left</span>
+                      </button>
+                      <span id="cal-month-label" class="font-label text-label-md text-charcoal">Tháng 12, 2026</span>
+                      <button type="button" onclick="changeCalMonth(1)" aria-label="Tháng sau" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-charcoal">
+                        <span class="material-symbols-outlined text-title-md">chevron_right</span>
+                      </button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center font-label text-label-sm text-light-on-surface-variant mb-1">
+                      <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                    </div>
+                    <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+                  </div>
+                </div>
+
+                <div class="custom-dropdown min-w-0" id="slot-dropdown">
+                  <label for="slot-trigger" class="font-label text-label-md text-charcoal block mb-1">Khung giờ giao *</label>
+                  <input type="hidden" id="delivery-slot" value="Sáng (08:00 – 11:30)">
+                  <button type="button" id="slot-trigger" onclick="toggleDropdown(&#39;slot-dropdown&#39;)" class="w-full min-w-0 bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-sm text-charcoal flex items-center justify-between gap-1">
+                    <span id="slot-display" class="truncate">Sáng (08:00 – 11:30)</span>
+                    <span class="custom-dropdown-chevron material-symbols-outlined text-title-md text-light-primary transition-transform shrink-0">expand_more</span>
+                  </button>
+                  <div id="slot-menu" role="listbox" class="custom-dropdown-menu right-0 w-56 bg-soft-white border border-light-outline-variant rounded-sm shadow-lg py-1.5 flex flex-col">
+                    <button type="button" onclick="selectSlot(&#39;Hỏa tốc trong 2 giờ&#39;, this)" class="slot-opt w-full px-3 py-2 text-left font-body text-body-sm text-charcoal flex items-center justify-between">
+                      <span>Hỏa tốc trong 2 giờ</span>
+                      <span class="slot-check material-symbols-outlined text-title-md text-light-primary opacity-0">check</span>
+                    </button>
+                    <button type="button" onclick="selectSlot(&#39;Sáng (08:00 – 11:30)&#39;, this)" class="slot-opt w-full px-3 py-2 text-left font-body text-body-sm text-light-primary font-medium bg-warm-ivory/60 flex items-center justify-between">
+                      <span>Sáng (08:00 – 11:30)</span>
+                      <span class="slot-check material-symbols-outlined text-title-md text-light-primary opacity-100">check</span>
+                    </button>
+                    <button type="button" onclick="selectSlot(&#39;Chiều (13:30 – 17:00)&#39;, this)" class="slot-opt w-full px-3 py-2 text-left font-body text-body-sm text-charcoal flex items-center justify-between">
+                      <span>Chiều (13:30 – 17:00)</span>
+                      <span class="slot-check material-symbols-outlined text-title-md text-light-primary opacity-0">check</span>
+                    </button>
+                    <button type="button" onclick="selectSlot(&#39;Tối (17:30 – 20:30)&#39;, this)" class="slot-opt w-full px-3 py-2 text-left font-body text-body-sm text-charcoal flex items-center justify-between">
+                      <span>Tối (17:30 – 20:30)</span>
+                      <span class="slot-check material-symbols-outlined text-title-md text-light-primary opacity-0">check</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="delivery-note" class="font-label text-label-md text-charcoal block mb-1">Ghi chú giao hàng (tùy chọn)</label>
+                <input id="delivery-note" type="text" placeholder="Ví dụ: Gọi trước khi đến 15 phút..." class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal placeholder:text-light-outline">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. GHI LỜI NHẮN & CHỌN THIỆP -->
+          <div class="bg-soft-white border border-light-outline-variant/60 rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-charcoal pb-gutter-sm border-b border-light-outline-variant/50">
+              Ghi lời nhắn &amp; Chọn thiệp
+            </h2>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="flex flex-col gap-1 p-gutter-md bg-warm-ivory border border-light-outline-variant/60 rounded-xs cursor-pointer">
+                <span class="flex items-center gap-gutter-xs">
+                  <input type="radio" name="card_type" value="0" checked onchange="recalculate()" class="text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-sm text-charcoal">Giấy thiệp thường gấp gọn</span>
+                </span>
+                <span class="font-label text-label-sm text-light-primary self-end">Miễn phí</span>
+              </label>
+              <label class="flex flex-col gap-1 p-gutter-md bg-warm-ivory border border-light-outline-variant/60 rounded-xs cursor-pointer">
+                <span class="flex items-center gap-gutter-xs">
+                  <input type="radio" name="card_type" value="35000" onchange="recalculate()" class="text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-sm text-charcoal">Thiệp nổi, giấy thơm &amp; sáp</span>
+                </span>
+                <span class="font-label text-label-sm text-charcoal tabular-nums self-end">+35.000đ</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Gợi ý:</span>
+              <button type="button" onclick="applyMessageSuggestion(&#39;Chúc mừng sinh nhật thật rực rỡ và nhiều niềm vui!&#39;)" class="px-3 py-1 rounded-full bg-warm-ivory border border-light-outline-variant/70 font-body text-body-sm text-charcoal">Chúc mừng sinh nhật</button>
+              <button type="button" onclick="applyMessageSuggestion(&#39;Cảm ơn vì đã luôn đồng hành và yêu thương!&#39;)" class="px-3 py-1 rounded-full bg-warm-ivory border border-light-outline-variant/70 font-body text-body-sm text-charcoal">Lời cảm ơn</button>
+              <button type="button" onclick="applyMessageSuggestion(&#39;Gửi chút bình yên và hương hoa dịu dàng đến bạn hôm nay.&#39;)" class="px-3 py-1 rounded-full bg-warm-ivory border border-light-outline-variant/70 font-body text-body-sm text-charcoal">Gửi chút bình yên</button>
+            </div>
+
+            <div>
+              <label for="card-message" class="font-label text-label-md text-charcoal block mb-1">Nội dung lời nhắn</label>
+              <textarea id="card-message" rows="2" oninput="updateCardPreview()" placeholder="Viết lời chúc của bạn tại đây..." class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal">Chúc mừng sinh nhật thật rực rỡ và nhiều niềm vui!</textarea>
+            </div>
+
+            <div>
+              <label for="card-sender" class="font-label text-label-md text-charcoal block mb-1">Tên người gửi trên thiệp</label>
+              <input id="card-sender" type="text" oninput="updateCardPreview()" value="Minh Anh" placeholder="Để trống nếu muốn giữ bí mật" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2.5 font-body text-body-md text-charcoal">
+            </div>
+
+            <div class="bg-warm-ivory border border-light-outline-variant/60 rounded-xs p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">Xem trước thiệp</span>
+              <p id="card-preview-text" class="font-handwriting text-title-lg text-charcoal leading-snug">“Chúc mừng sinh nhật thật rực rỡ và nhiều niềm vui!”</p>
+              <p id="card-preview-sender" class="font-handwriting text-body-lg text-light-on-surface-variant text-right">— Minh Anh</p>
+            </div>
+          </div>
+
+          <!-- 3. HOA TRONG GIỎ & THANH TOÁN -->
+          <div class="bg-soft-white border border-light-outline-variant/70 rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/50">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-charcoal">
+                Hoa trong giỏ (<span id="item-count-heading" class="tabular-nums">2</span>)
+              </h2>
+              <a href="../shop-mobile/MocHoaShopMobile.html" class="font-label text-label-sm text-light-primary border-b border-light-primary">
+                + Chọn thêm hoa
+              </a>
+            </div>
+
+            <div id="cart-items-list" class="max-h-[260px] overflow-y-auto flex flex-col divide-y divide-light-outline-variant/50"></div>
+
+            <div id="cart-empty-state" hidden class="py-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-display-lg text-sage-green">local_florist</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Giỏ hàng của bạn hiện đang trống.</p>
+              <a href="../shop-mobile/MocHoaShopMobile.html" class="bg-light-primary text-light-on-primary px-gutter-lg py-2.5 rounded-sm font-label text-label-md">Khám phá Cửa hàng hoa</a>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant/50 flex flex-col gap-gutter-xs font-body text-body-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-light-on-surface-variant">Tạm tính hoa</span>
+                <span id="summary-subtotal" class="text-charcoal tabular-nums">2.030.000đ</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-light-on-surface-variant">Thiệp tặng kèm</span>
+                <span id="summary-addons" class="text-charcoal tabular-nums">Miễn phí</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-light-on-surface-variant">Phí giao hoa</span>
+                <span id="summary-shipping" class="text-light-primary tabular-nums">Miễn phí</span>
+              </div>
+              <div id="discount-row" hidden class="flex items-center justify-between text-light-primary">
+                <span>Ưu đãi (MOCHOA10)</span>
+                <span id="summary-discount" class="tabular-nums">-0đ</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <input id="promo-code" type="text" placeholder="Mã ưu đãi (vd: MOCHOA10)" class="flex-1 bg-warm-ivory border border-light-outline-variant rounded-sm px-3 py-2 font-body text-body-sm text-charcoal uppercase">
+              <button type="button" onclick="applyPromo()" class="px-gutter-md py-2 rounded-sm border border-light-primary text-light-primary font-label text-label-sm whitespace-nowrap">
+                Áp dụng
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-charcoal">Phương thức thanh toán</span>
+              <div class="grid grid-cols-3 gap-gutter-xs">
+                <label id="pay-card-bank" class="flex flex-col items-center justify-center gap-1 p-2.5 bg-warm-ivory border border-light-primary rounded-xs cursor-pointer text-center">
+                  <input type="radio" name="payment_method" value="Chuyển khoản VietQR" checked onchange="togglePaymentDetails(&#39;bank&#39;)" class="sr-only">
+                  <span class="material-symbols-outlined text-title-md text-light-primary">account_balance</span>
+                  <span class="font-label text-label-sm text-charcoal">VietQR</span>
+                </label>
+                <label id="pay-card-ewallet" class="flex flex-col items-center justify-center gap-1 p-2.5 bg-warm-ivory border border-light-outline-variant/60 rounded-xs cursor-pointer text-center">
+                  <input type="radio" name="payment_method" value="MoMo / VNPay" onchange="togglePaymentDetails(&#39;ewallet&#39;)" class="sr-only">
+                  <span class="material-symbols-outlined text-title-md text-light-primary">qr_code_2</span>
+                  <span class="font-label text-label-sm text-charcoal">MoMo / VNPay</span>
+                </label>
+                <label id="pay-card-cod" class="flex flex-col items-center justify-center gap-1 p-2.5 bg-warm-ivory border border-light-outline-variant/60 rounded-xs cursor-pointer text-center">
+                  <input type="radio" name="payment_method" value="Tiền mặt (COD)" onchange="togglePaymentDetails(&#39;cod&#39;)" class="sr-only">
+                  <span class="material-symbols-outlined text-title-md text-light-primary">payments</span>
+                  <span class="font-label text-label-sm text-charcoal">COD</span>
+                </label>
+              </div>
+              <div id="bank-transfer-info" class="p-2.5 bg-warm-ivory/80 border border-light-outline-variant/60 rounded-xs flex flex-col gap-0.5 font-body text-body-sm">
+                <span class="text-light-on-surface-variant">Vietcombank · CN Thủ Đức</span>
+                <span class="text-charcoal font-medium tabular-nums">1029 3847 56 · TIỆM HOA MỘC HOA</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-baseline justify-between">
+              <span class="font-title text-title-lg text-charcoal">Tổng thanh toán</span>
+              <span id="summary-total" class="font-headline text-headline-md text-light-primary tabular-nums">2.030.000đ</span>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary py-3.5 rounded-sm font-label text-label-lg">
+              <span>Xác nhận đặt hoa &amp; Thanh toán</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Mặc định kèm gói giấy lanh, gửi ảnh duyệt qua Zalo trước khi giao và miễn phí giao phường Thủ Đức cho đơn từ 700.000đ.
+            </p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-soft-white border-t border-light-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="inline-flex items-center gap-1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+          <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-charcoal tracking-wider">MỘC HOA</span>
+      </div>
+      <p class="font-body text-body-sm text-charcoal">42 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ĐT: 028 3898 6688 · Zalo: 090 123 4567 · © 2026 MỘC HOA</p>
+    </footer>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <dialog id="mobile-menu-dialog" class="bg-soft-white text-charcoal p-gutter-xl m-0 ml-auto h-full max-h-[884px] w-4/5 max-w-xs" data-stitch-vh="max-h-[884px]===max-h-screen">
+    <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+      <span class="font-headline text-headline-sm text-charcoal">MỘC HOA</span>
+      <button type="button" onclick="closeMobileMenu()" aria-label="Đóng menu" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="../home-mobile/ElanFloraHomeMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Trang chủ</a>
+      <a href="../shop-mobile/MocHoaShopMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Cửa hàng hoa</a>
+      <a href="../events-mobile/MocHoaEventsMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Hoa sự kiện</a>
+      <a href="../about-mobile/MocHoaAboutMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Về chúng tôi</a>
+      <a href="#cart-section" onclick="closeMobileMenu()" class="font-title text-title-lg text-light-primary">Giỏ hàng &amp; Thanh toán</a>
+      <a href="../about-mobile/MocHoaAboutMobile.html#visit" onclick="closeMobileMenu()" class="mt-gutter-sm inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">Liên hệ &amp; Ghé thăm</a>
+    </nav>
+  </dialog>
+
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 left-4 right-4 z-50 bg-soft-white text-charcoal border border-light-outline-variant rounded-sm shadow-lg p-gutter-md font-body text-body-sm"></div>
+
+  <script data-stitch-original-script="a7395caa2efc2806===../../images/prod_ecuador_rose.jpg|||8452adb6e6fbadd6===../../images/shop_vn_lotus_std.jpg">
+    let cartItems = [
+      { id: 5, name: 'Bó hoa hồng Ecuador phấn', size: 'Tiêu chuẩn', price: 1350000, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA7vvnZj2Y5egxGohUe-dFcplI63ay-3Kl4u1oQvP-7cIddpy-o5sGuSXo5DlmHd4khAHU6YvrHRSves3LWjfNtWgIEMeQ1iwZsIL9iDoJXwz5Tzn0TFC5Ccp3wiGHWvzdimItCFahfv9LUDY0CLlcebm5atODYbgOuh3_INTGuIE6XQyvzdX1J1gtkG1zvIezosI7aBFPBtuMm2ylxrnD33tcGb8lNu7KB-WXr3exbUvFFuY_a9zujqS6D' },
+      { id: 13, name: 'Bó hoa sen hồng Đồng Tháp', size: 'Tiêu chuẩn', price: 680000, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLn-7rQudDynSUkrTYj-erEh8_n1HBmh9G4HxoOZsG5nCmeViRtDweWmhMAUkzGctsht5DqT-K0ejlqMnH-uczwh-9YYZKmP8Xi-8ro0ppx9Nl6tgseyJXwAC_2P_DiLN83mLB1yWYR11Q2yEXklhokXATdVMCe7V5sAoCZDVY_4LegqwCHvJLWebCnSyU5B9YlRrAGO4grCV0IdDDG0etiILiOdWlrcNrJbl42BxkYeWcU1b09HbdJwOa' }
+    ];
+    let promoDiscountRate = 0;
+
+    const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const empty = document.getElementById('cart-empty-state');
+      const count = cartItems.reduce((s, it) => s + it.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('item-count-heading').textContent = count;
+
+      if (cartItems.length === 0) {
+        list.innerHTML = '';
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+        list.innerHTML = cartItems.map((it, idx) => `
+          <div class="py-gutter-sm flex items-center gap-gutter-sm">
+            <img src="${it.img}" alt="${it.name}" class="w-16 h-20 object-cover rounded-xs bg-light-surface-container shrink-0">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-headline text-title-md text-charcoal truncate">${it.name}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${it.size}</p>
+              <p class="font-title text-title-md text-light-primary tabular-nums mt-0.5">${formatVND(it.price)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-warm-ivory">
+                <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Giảm số lượng" class="w-7 h-7 flex items-center justify-center text-charcoal">−</button>
+                <span class="px-2 font-body text-body-sm tabular-nums">${it.qty}</span>
+                <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Tăng số lượng" class="w-7 h-7 flex items-center justify-center text-charcoal">+</button>
+              </div>
+              <button type="button" onclick="removeItem(${idx})" class="font-label text-label-sm text-light-on-surface-variant">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      recalculate();
+    }
+
+    function updateQty(idx, delta) {
+      cartItems[idx].qty += delta;
+      if (cartItems[idx].qty <= 0) cartItems.splice(idx, 1);
+      renderCart();
+    }
+
+    function removeItem(idx) {
+      cartItems.splice(idx, 1);
+      renderCart();
+    }
+
+    function recalculate() {
+      const subtotal = cartItems.reduce((s, it) => s + it.price * it.qty, 0);
+      const cardRadio = document.querySelector('input[name="card_type"]:checked');
+      const cardFee = cardRadio ? Number(cardRadio.value) : 0;
+      const outsideEl = document.getElementById('outside-thuduc');
+      const isOutside = outsideEl && outsideEl.checked;
+      const shipping = subtotal === 0 ? 0 : (isOutside ? 35000 : (subtotal >= 700000 ? 0 : 35000));
+      const discount = Math.round(subtotal * promoDiscountRate);
+      const total = Math.max(0, subtotal + cardFee + shipping - discount);
+
+      document.getElementById('summary-subtotal').textContent = formatVND(subtotal);
+      document.getElementById('summary-addons').textContent = cardFee > 0 ? formatVND(cardFee) : 'Miễn phí';
+      const shipEl = document.getElementById('summary-shipping');
+      shipEl.textContent = shipping === 0 ? 'Miễn phí' : formatVND(shipping);
+      shipEl.className = shipping === 0 ? 'text-light-primary tabular-nums' : 'text-charcoal tabular-nums';
+
+      const discRow = document.getElementById('discount-row');
+      if (discount > 0) {
+        discRow.hidden = false;
+        document.getElementById('summary-discount').textContent = `-${formatVND(discount)}`;
+      } else {
+        discRow.hidden = true;
+      }
+      document.getElementById('summary-total').textContent = formatVND(total);
+    }
+
+    function toggleDropdown(id) {
+      const target = document.getElementById(id);
+      const willOpen = !target.classList.contains('is-open');
+      document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('is-open'));
+      if (willOpen) target.classList.add('is-open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-dropdown')) {
+        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('is-open'));
+      }
+    });
+
+    function selectSlot(val, btn) {
+      document.getElementById('delivery-slot').value = val;
+      document.getElementById('slot-display').textContent = val;
+      document.querySelectorAll('.slot-opt').forEach(el => {
+        el.classList.remove('text-light-primary', 'font-medium', 'bg-warm-ivory/60');
+        el.classList.add('text-charcoal');
+        const check = el.querySelector('.slot-check');
+        if (check) { check.classList.remove('opacity-100'); check.classList.add('opacity-0'); }
+      });
+      btn.classList.add('text-light-primary', 'font-medium', 'bg-warm-ivory/60');
+      const activeCheck = btn.querySelector('.slot-check');
+      if (activeCheck) { activeCheck.classList.add('opacity-100'); activeCheck.classList.remove('opacity-0'); }
+      toggleDropdown('slot-dropdown');
+    }
+
+    let calYear = 2026;
+    let calMonth = 11;
+    function renderCalendar() {
+      const label = document.getElementById('cal-month-label');
+      const grid = document.getElementById('cal-days-grid');
+      if (!label || !grid) return;
+      label.textContent = `Tháng ${calMonth + 1}, ${calYear}`;
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const offset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const selectedIso = document.getElementById('delivery-date').value;
+      let html = '';
+      for (let i = 0; i < offset; i++) html += '<span></span>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(calMonth + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const iso = `${calYear}-${mm}-${dd}`;
+        const cls = iso === selectedIso ? 'bg-light-primary text-light-on-primary font-medium' : 'text-charcoal';
+        html += `<button type="button" onclick="selectCalDate('${iso}')" class="w-8 h-8 mx-auto rounded-full font-body text-body-sm tabular-nums ${cls}">${d}</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function selectCalDate(iso) {
+      document.getElementById('delivery-date').value = iso;
+      const [y, m, d] = iso.split('-');
+      document.getElementById('date-display').textContent = `${d}/${m}/${y}`;
+      renderCalendar();
+      toggleDropdown('date-dropdown');
+    }
+
+    function syncRecipientFromBuyer(checked) {
+      if (!checked) return;
+      document.getElementById('recipient-name').value = document.getElementById('buyer-name').value;
+      document.getElementById('recipient-phone').value = document.getElementById('buyer-phone').value;
+    }
+
+    function applyMessageSuggestion(text) {
+      document.getElementById('card-message').value = text;
+      updateCardPreview();
+    }
+
+    function updateCardPreview() {
+      const msg = document.getElementById('card-message').value.trim();
+      const sender = document.getElementById('card-sender').value.trim();
+      document.getElementById('card-preview-text').textContent = msg ? `“${msg}”` : '“Lời chúc viết tay của bạn sẽ hiện ở đây...”';
+      document.getElementById('card-preview-sender').textContent = sender ? `— ${sender}` : '';
+    }
+
+    function togglePaymentDetails(mode) {
+      document.getElementById('bank-transfer-info').hidden = mode !== 'bank';
+      const cards = {
+        bank: document.getElementById('pay-card-bank'),
+        ewallet: document.getElementById('pay-card-ewallet'),
+        cod: document.getElementById('pay-card-cod')
+      };
+      Object.entries(cards).forEach(([k, el]) => {
+        el.classList.toggle('border-light-primary', k === mode);
+        el.classList.toggle('border-light-outline-variant/60', k !== mode);
+      });
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-code').value.trim().toUpperCase();
+      if (code === 'MOCHOA10') {
+        promoDiscountRate = 0.1;
+        recalculate();
+        showToast('Đã áp dụng mã ưu đãi MOCHOA10 (giảm 10%).');
+      } else {
+        promoDiscountRate = 0;
+        recalculate();
+        showToast('Thử mã MOCHOA10 để nhận ưu đãi 10%.');
+      }
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (cartItems.length === 0) { showToast('Giỏ hàng đang trống.'); return; }
+      const recipient = document.getElementById('recipient-name').value.trim();
+      const date = document.getElementById('delivery-date').value;
+      const slot = document.getElementById('delivery-slot').value;
+      const payment = document.querySelector('input[name="payment_method"]:checked')?.value || '';
+      const total = document.getElementById('summary-total').textContent;
+      document.getElementById('confirm-details').textContent =
+        `Giao cho ${recipient} vào ${slot} (${date}) · Thanh toán ${total} qua ${payment}.`;
+      const box = document.getElementById('order-confirmation');
+      box.hidden = false;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Đặt hoa thành công! Cảm ơn bạn đã tin chọn MỘC HOA.');
+    });
+
+    function openMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      if (!dlg.open) dlg.showModal();
+      requestAnimationFrame(() => dlg.classList.add('is-open'));
+    }
+    function closeMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      dlg.classList.remove('is-open');
+      setTimeout(() => { if (dlg.open) dlg.close(); }, 320);
+    }
+    document.getElementById('mobile-menu-dialog').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeMobileMenu();
+    });
+    document.getElementById('mobile-menu-dialog').addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+    }
+
+    renderCart();
+    renderCalendar();
+    updateCardPreview();
+  
+    function scrollToPageTop() {
+      const startY = window.scrollY;
+      if (startY <= 0) return;
+      const duration = 680;
+      let startTime = null;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        const progress = Math.min((ts - startTime) / duration, 1);
+        window.scrollTo(0, startY * (1 - easeInOutCubic(progress)));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    (function initPageTop() {
+      const btn = document.getElementById('page-top-btn');
+      if (!btn) return;
+      const toggle = () => {
+        if (window.scrollY > 240) {
+          btn.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+          btn.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        }
+      };
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
+    })();
+</script>
+  <!-- PAGE TOP BUTTON -->
+  <button id="page-top-btn" type="button" onclick="scrollToPageTop()" aria-label="Lên đầu trang" title="Lên đầu trang" class="fixed bottom-6 right-4 z-40 w-10 h-10 rounded-full bg-soft-white/95 backdrop-blur-md text-light-primary border border-light-outline-variant shadow-md flex items-center justify-center opacity-0 translate-y-3 pointer-events-none hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-all duration-300">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+  </button>
+
+
+</body></html>

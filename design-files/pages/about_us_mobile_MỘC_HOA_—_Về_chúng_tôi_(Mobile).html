@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MỘC HOA — Về chúng tôi (Mobile)</title>
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+  <link rel="apple-touch-icon" href="../../images/favicon.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFDF9',
+        'sage-green': '#A5AE98',
+        'deep-olive': '#59634F',
+        'dusty-rose': '#D8B9B4',
+        'charcoal': '#292A26',
+        'light-primary': '#414B38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#59634F',
+        'light-on-primary-container': '#FFFDF9',
+        'light-secondary': '#59614E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6CE',
+        'light-on-secondary-container': '#2A3322',
+        'light-tertiary': '#59433F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8B9B4',
+        'light-on-tertiary-container': '#281714',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F6F0',
+        'light-on-background': '#292A26',
+        'light-surface': '#F8F6F0',
+        'light-surface-dim': '#EAE7DF',
+        'light-surface-bright': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFDF9',
+        'light-surface-container-low': '#F3F0E8',
+        'light-surface-container': '#EDE9DF',
+        'light-surface-container-high': '#E6E2D6',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#292A26',
+        'light-surface-variant': '#E2E3D9',
+        'light-on-surface-variant': '#454840',
+        'light-outline': '#757870',
+        'light-outline-variant': '#C8C6C1',
+        'light-inverse-surface': '#292A26',
+        'light-inverse-on-surface': '#F8F6F0',
+        'light-inverse-primary': '#BFCAB2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '700ms',
+        'surface-enter': '350ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Dancing+Script:wght@500;600&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-headline { font-family: 'Baloo 2', sans-serif !important; }
+    .font-handwriting { font-family: 'Dancing Script', cursive; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog#mobile-menu-dialog {
+      transform: translateX(100%);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    dialog#mobile-menu-dialog.is-open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    dialog#mobile-menu-dialog::backdrop {
+      background: rgba(33, 35, 30, 0);
+      backdrop-filter: blur(0px);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    dialog#mobile-menu-dialog.is-open::backdrop {
+      background: rgba(33, 35, 30, 0.42);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased selection:bg-sage-green/30 selection:text-charcoal">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- SECTION 01: COMPACT MOBILE HEADER -->
+    <header class="sticky top-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-b border-light-outline-variant/60">
+      <div class="px-gutter-lg h-16 flex items-center justify-between">
+        <a href="../home-mobile/ElanFloraHomeMobile.html" class="inline-flex items-center gap-1.5 font-headline text-headline-sm tracking-wider text-charcoal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm">MỘC HOA</span>
+        </a>
+
+        <div class="flex items-center gap-1">
+          <a href="../cart-mobile/MocHoaCartMobile.html" aria-label="Giỏ hàng" class="relative w-10 h-10 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="absolute top-1.5 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <button type="button" onclick="openMobileMenu()" aria-label="Mở menu" class="w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SECTION 02: EDITORIAL HERO HEADER -->
+      <section class="relative overflow-hidden bg-warm-ivory px-gutter-lg pt-gutter-xl pb-gutter-2xl border-b border-light-outline-variant/50 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-gutter-xs mb-gutter-sm">
+          <a href="../home-mobile/ElanFloraHomeMobile.html" class="font-label text-label-md text-light-on-surface-variant">Trang chủ</a>
+          <span class="text-light-outline-variant">/</span>
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest">Về chúng tôi</span>
+        </div>
+        <h1 data-design-text-token="display-xl-mobile" class="font-headline text-display-xl-mobile text-charcoal text-balance">
+          Câu chuyện của MỘC HOA
+        </h1>
+        <svg viewBox="0 0 360 36" fill="none" aria-hidden="true" class="w-56 h-8 my-gutter-xs text-light-primary">
+          <path d="M12 19 C48 11, 88 26, 134 18 C144 16, 152 17, 158 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <path d="M348 19 C312 11, 272 26, 226 18 C216 16, 208 17, 202 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <circle cx="171" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="189" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="180" cy="16" r="6" fill="#D8B9B4"></circle>
+        </svg>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Tiệm hoa nhỏ chuyên cung cấp các dòng hoa tươi làm đẹp cuộc sống
+        </p>
+      </section>
+
+      <!-- SECTION 03: BRAND STORY & PHILOSOPHY -->
+      <section id="story" class="bg-soft-white px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="aspect-[3/4] w-full overflow-hidden rounded-xs bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1PsucBfDsF3ADjYMKvaabKfnJyasmRlPWQLSgzP1j7Cj42Y2gVhH-2Tdi7QalqriOwpci_oIjxXtMqvHgA4gOAg90tyFI1qzZolXTzPoT4NfUM-7gH_lR_PkZTnEK6apA6q1f_o-fINMzF7_In-SW9CeTyp8A9MeHaxj6tSr7e2bUxvs7iWZbd7W_N5DnJd79tYr6b6k0jHkf4YH50nYZp6K-kssiH8_enwwwkkuZpT0QZ9op28NifXk" alt="Mặt tiền tiệm hoa MỘC HOA trên đường Võ Văn Ngân, Phường Thủ Đức" class="w-full h-full object-cover">
+        </div>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal text-balance">
+          Về MỘC HOA
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          MỘC HOA ra đời từ tình yêu giản dị dành cho những cành hoa tươi mỗi sớm mai — nơi một bó hoa đẹp không cần quá cầu kỳ hay phô trương, chỉ cần đúng mùa, giữ trọn sắc hương tự nhiên và mang theo tấm lòng của người tặng.
+        </p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Mỗi sáng sớm tại Thủ Đức, những người thợ cắm hoa của tiệm trực tiếp chọn từng cành hoa từ nhà vườn Đà Lạt, tỉ mỉ tỉa lá, dưỡng nước rồi gói ghém bằng giấy lanh mộc mạc và dây ruy băng mềm để trao đến tay bạn một cách trọn vẹn nhất.
+        </p>
+      </section>
+
+      <!-- SECTION 04: CORE VALUES -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant/50 px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="text-center flex flex-col items-center gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-widest">GIÁ TRỊ CỐT LÕI</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal text-balance">
+            Điều làm nên một thiết kế MỘC HOA
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <div class="bg-soft-white border border-light-outline-variant/50 p-gutter-lg rounded-xs flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">01 · NGUỒN HOA</span>
+            <h3 class="font-title text-title-md text-charcoal">Hoa Việt &amp; Nhập khẩu</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Ưu tiên sen Đồng Tháp, cúc họa mi Đà Lạt kết hợp cùng hồng Ecuador, mẫu đơn và tulip theo mùa.</p>
+          </div>
+          <div class="bg-soft-white border border-light-outline-variant/50 p-gutter-lg rounded-xs flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">02 · CHẤT LIỆU</span>
+            <h3 class="font-title text-title-md text-charcoal">Giấy lanh &amp; Gốm mộc</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Hạn chế nhựa dùng một lần; thay bằng giấy gói sợi lanh, giỏ mây đan tay và bình gốm Bát Tràng.</p>
+          </div>
+          <div class="bg-soft-white border border-light-outline-variant/50 p-gutter-lg rounded-xs flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">03 · CÁ NHÂN HÓA</span>
+            <h3 class="font-title text-title-md text-charcoal">Thiệp viết tay miễn phí</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Mỗi bó hoa đều đi kèm tấm thiệp giấy mỹ thuật dập nổi được chép tay nắn nót theo lời chúc riêng.</p>
+          </div>
+          <div class="bg-soft-white border border-light-outline-variant/50 p-gutter-lg rounded-xs flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">04 · AN TÂM</span>
+            <h3 class="font-title text-title-md text-charcoal">Chụp ảnh trước khi giao</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Luôn gửi ảnh bó hoa hoàn thiện qua Zalo để bạn duyệt trước khi nhân viên giao hoa xuất phát.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: VISIT US (GHÉ THĂM) -->
+      <section id="visit" class="bg-soft-white px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg scroll-mt-20">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-widest">GHÉ THĂM</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal text-balance">
+            Ghé tiệm MỘC HOA tại Thủ Đức
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Nằm ngay mặt tiền đường Võ Văn Ngân, tiệm luôn mở cửa chào đón bạn ghé chọn hoa tươi mỗi ngày và đặt gói theo yêu cầu.
+          </p>
+        </div>
+
+        <div class="bg-warm-ivory border border-light-outline-variant/60 rounded-xs p-gutter-lg flex flex-col divide-y divide-light-outline-variant/50">
+          <div class="flex items-start gap-gutter-md pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+            <div>
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-widest block">Địa chỉ</span>
+              <p class="font-label text-label-md text-charcoal mt-0.5">42 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Cách Vincom Thủ Đức 3 phút, có chỗ đậu xe.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md py-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+            <div>
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-widest block">Giờ mở cửa</span>
+              <p class="font-label text-label-md text-charcoal mt-0.5">Thứ 2 – Chủ Nhật · 08:00 – 20:30</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Hỗ trợ giao sớm từ 07:00 khi đặt trước 1 ngày.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md pt-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">call</span>
+            <div>
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-widest block">Liên hệ nhanh</span>
+              <p class="font-label text-label-md text-charcoal tabular-nums mt-0.5">ĐT: 028 3898 6688 · Zalo: 090 123 4567</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Nhân viên tiệm hoa trực máy tư vấn &amp; gửi ảnh hoa mỗi ngày.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="col-span-2 aspect-[16/9] overflow-hidden rounded-xs bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4NvkrpgRNCafQZfBGmk45yA2zzK38RyE_GB3lwJTBurhhZjqTX4GrPN5ZDST9HQFVVlbsZpxwgb3rpfNtwqcGyIMkWj68SY-2B8mUCa817fsbI8kjOvCrXHtH1wniAGEx85jprjBwPPT6olLP0H5Tw04TLYtxBz7lqMpel45aSJWqyaFi-xpKKFP2Tsr5EHKNWG_vEAEohqNzwd5AUfwH1RgUKBxGlYqEUUzXHbCqAifJMI5VD516gHFihi8" alt="Không gian bên trong tiệm hoa MỘC HOA nhìn ra mặt tiền đường Võ Văn Ngân" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-[4/3] overflow-hidden rounded-xs bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzGjojZWalIWpIvoViyOvQrA9HTTxiTFZ0TZvvesVttEmmYzVCW012NHMODqpeQYlHaMlKoDTWM_4CLTV3z-m3vWmu1yB6O833PgoERdY1hUhByrj80otrBM_vJARRoauVxVd6iGB7s9NMFjxyo6bh03rJNxbYceItHrQEpM1fi_pQaHjx7MNUUDvNm70RCd-UPusnpgtkptCSA7Wm9bWwKeoPmn-jEs6i_0qjKD-qtgknQy1eEANXrc8m1vgrgbM" alt="Kệ trưng bày các loại hoa tươi theo mùa bên trong tiệm MỘC HOA" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-[4/3] overflow-hidden rounded-xs bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqvzMlbPmhnPeGpJNZ6trg1cI2RdZDK5fZgkPscX5B5qR_M85g29p2CpJYZ2yfpvle9-TKBz6pzZb3EH4_AsRCvxH4wdKLtdHmUCbyDfIEWQqqgVgeLXEeti61-rKr07Uxbm-07wh821gZmSRZSpMXHs6Fglcs1h1vrqEGyacDMFa4zt5bQqILDWZHOsBvtJrtJSrrkXSjMrxam9I8Q4zL101FBoc_J4cOMjggY8kbT113WYW007LK5etLa8ucLoA" alt="Bàn gói hoa với giấy lanh và ruy băng lụa tại tiệm MỘC HOA" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-soft-white border-t border-light-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg pb-24">
+      <div class="inline-flex items-center gap-1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+          <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-charcoal tracking-wider">MỘC HOA</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+        <a href="../home-mobile/ElanFloraHomeMobile.html">Trang chủ</a>
+        <a href="../shop-mobile/MocHoaShopMobile.html">Cửa hàng hoa</a>
+        <a href="../events-mobile/MocHoaEventsMobile.html">Hoa sự kiện</a>
+        <a href="../cart-mobile/MocHoaCartMobile.html">Giỏ hàng</a>
+      </div>
+      <div class="border-t border-light-outline-variant/50 pt-gutter-md flex flex-col gap-1">
+        <p class="font-body text-body-sm text-charcoal">42 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ĐT: 028 3898 6688 · Zalo: 090 123 4567</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">© 2026 MỘC HOA</p>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM BAR -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-t border-light-outline-variant px-gutter-lg py-3 flex items-center gap-gutter-sm">
+      <a href="../shop-mobile/MocHoaShopMobile.html" class="flex-1 inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">
+        Chọn hoa tươi
+      </a>
+      <button type="button" onclick="showToast(&#39;Đang kết nối Zalo tư vấn MỘC HOA (090 123 4567)...&#39;)" class="px-gutter-lg py-3 border border-light-primary text-charcoal rounded-sm font-label text-label-md">
+        Zalo
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <dialog id="mobile-menu-dialog" class="bg-soft-white text-charcoal p-gutter-xl m-0 ml-auto h-full max-h-[884px] w-4/5 max-w-xs" data-stitch-vh="max-h-[884px]===max-h-screen">
+    <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+      <span class="font-headline text-headline-sm text-charcoal">MỘC HOA</span>
+      <button type="button" onclick="closeMobileMenu()" aria-label="Đóng menu" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="../home-mobile/ElanFloraHomeMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Trang chủ</a>
+      <a href="../shop-mobile/MocHoaShopMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Cửa hàng hoa</a>
+      <a href="../events-mobile/MocHoaEventsMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Hoa sự kiện</a>
+      <a href="#story" onclick="closeMobileMenu()" class="font-title text-title-lg text-light-primary">Về chúng tôi</a>
+      <a href="../cart-mobile/MocHoaCartMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Giỏ hàng &amp; Thanh toán</a>
+      <a href="#visit" onclick="closeMobileMenu()" class="mt-gutter-sm inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">Liên hệ &amp; Ghé thăm</a>
+    </nav>
+  </dialog>
+
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-20 left-4 right-4 z-50 bg-soft-white text-charcoal border border-light-outline-variant rounded-sm shadow-lg p-gutter-md font-body text-body-sm"></div>
+
+  <script>
+    function openMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      if (!dlg.open) dlg.showModal();
+      requestAnimationFrame(() => dlg.classList.add('is-open'));
+    }
+    function closeMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      dlg.classList.remove('is-open');
+      setTimeout(() => { if (dlg.open) dlg.close(); }, 320);
+    }
+    document.getElementById('mobile-menu-dialog').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeMobileMenu();
+    });
+    document.getElementById('mobile-menu-dialog').addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+    }
+  
+    function scrollToPageTop() {
+      const startY = window.scrollY;
+      if (startY <= 0) return;
+      const duration = 680;
+      let startTime = null;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        const progress = Math.min((ts - startTime) / duration, 1);
+        window.scrollTo(0, startY * (1 - easeInOutCubic(progress)));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    (function initPageTop() {
+      const btn = document.getElementById('page-top-btn');
+      if (!btn) return;
+      const toggle = () => {
+        if (window.scrollY > 240) {
+          btn.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+          btn.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        }
+      };
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
+    })();
+</script>
+  <!-- PAGE TOP BUTTON -->
+  <button id="page-top-btn" type="button" onclick="scrollToPageTop()" aria-label="Lên đầu trang" title="Lên đầu trang" class="fixed bottom-20 right-4 z-40 w-10 h-10 rounded-full bg-soft-white/95 backdrop-blur-md text-light-primary border border-light-outline-variant shadow-md flex items-center justify-center opacity-0 translate-y-3 pointer-events-none hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-all duration-300">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+  </button>
+
+
+</body></html>

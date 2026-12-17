@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MỘC HOA — Cửa hàng hoa (Mobile)</title>
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+  <link rel="apple-touch-icon" href="../../images/favicon.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFDF9',
+        'sage-green': '#A5AE98',
+        'deep-olive': '#59634F',
+        'dusty-rose': '#D8B9B4',
+        'charcoal': '#292A26',
+        'light-primary': '#414B38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#59634F',
+        'light-on-primary-container': '#FFFDF9',
+        'light-secondary': '#59614E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6CE',
+        'light-on-secondary-container': '#2A3322',
+        'light-tertiary': '#59433F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8B9B4',
+        'light-on-tertiary-container': '#281714',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F6F0',
+        'light-on-background': '#292A26',
+        'light-surface': '#F8F6F0',
+        'light-surface-dim': '#EAE7DF',
+        'light-surface-bright': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFDF9',
+        'light-surface-container-low': '#F3F0E8',
+        'light-surface-container': '#EDE9DF',
+        'light-surface-container-high': '#E6E2D6',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#292A26',
+        'light-surface-variant': '#E2E3D9',
+        'light-on-surface-variant': '#454840',
+        'light-outline': '#757870',
+        'light-outline-variant': '#C8C6C1',
+        'light-inverse-surface': '#292A26',
+        'light-inverse-on-surface': '#F8F6F0',
+        'light-inverse-primary': '#BFCAB2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '700ms',
+        'surface-enter': '350ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Dancing+Script:wght@500;600&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-headline { font-family: 'Baloo 2', sans-serif !important; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog#mobile-menu-dialog {
+      transform: translateX(100%);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    dialog#mobile-menu-dialog.is-open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    dialog#mobile-menu-dialog::backdrop {
+      background: rgba(33, 35, 30, 0);
+      backdrop-filter: blur(0px);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    dialog#mobile-menu-dialog.is-open::backdrop {
+      background: rgba(33, 35, 30, 0.42);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased selection:bg-sage-green/30 selection:text-charcoal">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- SECTION 01: COMPACT MOBILE HEADER -->
+    <header class="sticky top-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-b border-light-outline-variant/60">
+      <div class="px-gutter-lg h-16 flex items-center justify-between">
+        <a href="../home-mobile/ElanFloraHomeMobile.html" class="inline-flex items-center gap-1.5 font-headline text-headline-sm tracking-wider text-charcoal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm">MỘC HOA</span>
+        </a>
+
+        <div class="flex items-center gap-1">
+          <a href="../cart-mobile/MocHoaCartMobile.html" aria-label="Giỏ hàng" class="relative w-10 h-10 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-badge" class="absolute top-1.5 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <button type="button" onclick="openMobileMenu()" aria-label="Mở menu" class="w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-full text-charcoal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SECTION 02: SHOP EDITORIAL HEADER -->
+      <section class="bg-warm-ivory px-gutter-lg pt-gutter-xl pb-gutter-xl border-b border-light-outline-variant/50 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-gutter-xs mb-gutter-sm">
+          <a href="../home-mobile/ElanFloraHomeMobile.html" class="font-label text-label-md text-light-on-surface-variant">Trang chủ</a>
+          <span class="text-light-outline-variant">/</span>
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest">Cửa hàng hoa</span>
+        </div>
+        <h1 data-design-text-token="display-xl-mobile" class="font-headline text-display-xl-mobile text-charcoal text-balance">
+          Cửa hàng hoa MỘC HOA
+        </h1>
+        <svg viewBox="0 0 360 36" fill="none" aria-hidden="true" class="w-56 h-8 my-gutter-xs text-light-primary">
+          <path d="M12 19 C48 11, 88 26, 134 18 C144 16, 152 17, 158 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <path d="M348 19 C312 11, 272 26, 226 18 C216 16, 208 17, 202 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+          <circle cx="171" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="189" cy="15" r="4" fill="#E8D6D2"></circle>
+          <circle cx="180" cy="16" r="6" fill="#D8B9B4"></circle>
+        </svg>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Đa dạng các dòng hoa cho các dịp đặc biệt
+        </p>
+
+        <!-- Occasion Quick Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-xs mt-gutter-lg" role="group" aria-label="Chọn dịp tặng hoa">
+          <button type="button" onclick="filterByOccasion(&#39;Tất cả&#39;)" data-filter="Tất cả" class="filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Tất cả dịp</button>
+          <button type="button" onclick="filterByOccasion(&#39;Sinh nhật&#39;)" data-filter="Sinh nhật" class="filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-soft-white text-charcoal border border-light-outline-variant">Sinh nhật</button>
+          <button type="button" onclick="filterByOccasion(&#39;Kỷ niệm &amp; Tình yêu&#39;)" data-filter="Kỷ niệm &amp; Tình yêu" class="filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-soft-white text-charcoal border border-light-outline-variant">Kỷ niệm &amp; Tình yêu</button>
+          <button type="button" onclick="filterByOccasion(&#39;Chúc mừng&#39;)" data-filter="Chúc mừng" class="filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-soft-white text-charcoal border border-light-outline-variant">Chúc mừng</button>
+          <button type="button" onclick="filterByOccasion(&#39;Khai trương&#39;)" data-filter="Khai trương" class="filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-soft-white text-charcoal border border-light-outline-variant">Khai trương</button>
+          <button type="button" onclick="filterByOccasion(&#39;Chia buồn &amp; Thăm hỏi&#39;)" data-filter="Chia buồn &amp; Thăm hỏi" class="filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-soft-white text-charcoal border border-light-outline-variant">Chia buồn &amp; Thăm hỏi</button>
+        </div>
+      </section>
+
+      <!-- SECTION 03: FILTER BAR & CATALOG GRID -->
+      <section id="catalog" class="bg-soft-white px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/60">
+          <div>
+            <label for="style-filter" class="font-label text-label-sm text-light-on-surface-variant block mb-1">Trang trí</label>
+            <select id="style-filter" onchange="applyStyleFilter(this.value)" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-2.5 py-2 font-body text-body-sm text-charcoal">
+              <option value="Tất cả">Tất cả trang trí</option>
+              <option value="Bó hoa">Bó hoa tươi</option>
+              <option value="Hộp hoa">Hộp hoa lanh</option>
+              <option value="Giỏ hoa">Giỏ hoa mây</option>
+              <option value="Bình gốm">Bình hoa gốm</option>
+              <option value="Kệ / Vòng hoa">Kệ &amp; Vòng hoa</option>
+            </select>
+          </div>
+          <div>
+            <label for="price-sort" class="font-label text-label-sm text-light-on-surface-variant block mb-1">Mức giá</label>
+            <select id="price-sort" onchange="applyPriceFilter(this.value)" class="w-full bg-warm-ivory border border-light-outline-variant rounded-sm px-2.5 py-2 font-body text-body-sm text-charcoal">
+              <option value="all">Tất cả mức giá</option>
+              <option value="under1m">Dưới 1.000.000đ</option>
+              <option value="1m-15m">1.000.000đ – 1.500.000đ</option>
+              <option value="over15m">Trên 1.500.000đ</option>
+            </select>
+          </div>
+          <div class="col-span-2 flex items-center justify-between pt-1">
+            <span id="catalog-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Hiển thị 1–6 / 15 thiết kế</span>
+            <select id="sort-order" onchange="applySortOrder(this.value)" aria-label="Sắp xếp" class="bg-warm-ivory border border-light-outline-variant rounded-sm px-2.5 py-1.5 font-body text-body-sm text-charcoal">
+              <option value="featured">Nổi bật nhất</option>
+              <option value="price-asc">Giá: Thấp đến cao</option>
+              <option value="price-desc">Giá: Cao đến thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 gap-gutter-lg"></div>
+
+        <nav id="pagination" aria-label="Phân trang cửa hàng hoa" class="flex items-center justify-center gap-gutter-xs pt-gutter-sm"></nav>
+      </section>
+
+      <!-- SECTION 04: CUSTOM BOUQUET CONSULTATION -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant/50 px-gutter-lg py-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-primary uppercase tracking-widest">ĐẶT PHỐI HOA RIÊNG</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-charcoal text-balance">
+            Chưa tìm thấy tông màu bạn muốn?
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            MỘC HOA luôn sẵn sàng phối riêng theo bảng màu, loài hoa yêu thích và ngân sách của bạn — kèm thiệp viết tay miễn phí.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="aspect-[3/4] overflow-hidden rounded-xs bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB48qmDsWrD59-aqW43tjOXu5tZ-suab7bgHF0TM7DB8SICj7vqHQ2nEXuJpifhOUishGvhcoWyB3WwKAkgtH4u7rmJnhuX5-v3HvTg4zlkO_cnfC6BOMON4cnRGWUV0sEqCs1csnPfUWjrGSm1naMRFQdXkzlUyPsIVY1nBFJzuxkSND8nOvKRdVFJSuOB3WSmnjvRfWhxcIIz8jHNetKVlqprPmZuiXspjFQtGn6Ifz74dIZtZmgfN9kN8sPT" alt="Quầy hoa tươi tự chọn tại MỘC HOA" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-[3/4] overflow-hidden rounded-xs bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqv_w3ttZ79wrPziQmdYKuu77RZgK6CImedkMj50Zm4c6CcbUuZ5Sp-_SoL2IjqYbEnDA34bg2CNexJCFdgDMQN7uNjLt1bys4dHu87UeUvb0RpjR-cU2JYMKi3_ETeEvrHX_Fv_oGgfPLKFb0GVWlbbERagkWzGFQsR88aMUMkxHQB1N_VJNp5jjg_pNTrtN4tfli50IsPdOSj6KjmarBzjvqkBK3vertEEKz8wA_0cxAvxKz5x47dBmARKmQSxKwOC0" alt="Bàn gói hoa giấy lanh và ruy băng lụa" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../about-mobile/MocHoaAboutMobile.html#visit" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">
+            Liên hệ tại cửa hàng
+          </a>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="showToast(&#39;Đang kết nối Zalo MỘC HOA (090 123 4567)...&#39;)" class="border border-light-primary text-light-primary py-2.5 rounded-sm font-label text-label-md">Nhắn Zalo</button>
+            <button type="button" onclick="showToast(&#39;Đang mở Fanpage MỘC HOA Thủ Đức...&#39;)" class="border border-light-primary text-light-primary py-2.5 rounded-sm font-label text-label-md">Nhắn Facebook</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: ASSURANCE STRIP -->
+      <section class="bg-soft-white px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md">
+        <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+          <span class="font-mono text-mono-sm text-light-primary">01 · GIAO HỎA TỐC</span>
+          <h3 class="font-title text-title-md text-charcoal mt-1">Giao tận tay trong 2 giờ</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Giao nhanh tại Phường Thủ Đức và TP.HCM theo đúng khung giờ.</p>
+        </div>
+        <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+          <span class="font-mono text-mono-sm text-light-primary">02 · THIỆP VIẾT TAY</span>
+          <h3 class="font-title text-title-md text-charcoal mt-1">Miễn phí thiệp mỹ thuật</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Chép tay nắn nót theo lời chúc riêng của bạn.</p>
+        </div>
+        <div class="bg-warm-ivory border border-light-outline-variant/50 p-gutter-lg rounded-xs">
+          <span class="font-mono text-mono-sm text-light-primary">03 · CAM KẾT TƯƠI MỚI</span>
+          <h3 class="font-title text-title-md text-charcoal mt-1">Gửi ảnh duyệt trước khi giao</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Hoa Đà Lạt &amp; nhập khẩu tuyển chọn mỗi sáng, tươi 4–6 ngày.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-soft-white border-t border-light-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md pb-24">
+      <div class="inline-flex items-center gap-1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+          <path d="M12 21V9M12 9C12 5.5 9.5 3.5 6.5 4C6.5 7 8.5 9 12 9ZM12 9C12 5.5 14.5 3.5 17.5 4C17.5 7 15.5 9 12 9ZM12 14C9.5 14 7.5 12.5 7 10.5M12 16C14.5 16 16.5 14.5 17 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-charcoal tracking-wider">MỘC HOA</span>
+      </div>
+      <p class="font-body text-body-sm text-charcoal">42 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ĐT: 028 3898 6688 · Zalo: 090 123 4567 · © 2026 MỘC HOA</p>
+    </footer>
+
+    <!-- STICKY MOBILE CART BAR -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-warm-ivory/95 backdrop-blur-sm border-t border-light-outline-variant px-gutter-lg py-3 flex items-center gap-gutter-sm">
+      <a href="../cart-mobile/MocHoaCartMobile.html" class="flex-1 inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">
+        Xem giỏ hàng &amp; Thanh toán
+      </a>
+      <button type="button" onclick="showToast(&#39;Đang kết nối Zalo MỘC HOA 090 123 4567&#39;)" class="px-gutter-lg py-3 border border-light-primary text-charcoal rounded-sm font-label text-label-md">
+        Zalo
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <dialog id="mobile-menu-dialog" class="bg-soft-white text-charcoal p-gutter-xl m-0 ml-auto h-full max-h-[884px] w-4/5 max-w-xs" data-stitch-vh="max-h-[884px]===max-h-screen">
+    <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+      <span class="font-headline text-headline-sm text-charcoal">MỘC HOA</span>
+      <button type="button" onclick="closeMobileMenu()" aria-label="Đóng menu" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="../home-mobile/ElanFloraHomeMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Trang chủ</a>
+      <a href="#catalog" onclick="closeMobileMenu()" class="font-title text-title-lg text-light-primary">Cửa hàng hoa</a>
+      <a href="../events-mobile/MocHoaEventsMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Hoa sự kiện</a>
+      <a href="../about-mobile/MocHoaAboutMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Về chúng tôi</a>
+      <a href="../cart-mobile/MocHoaCartMobile.html" onclick="closeMobileMenu()" class="font-title text-title-lg text-charcoal">Giỏ hàng &amp; Thanh toán</a>
+      <a href="../about-mobile/MocHoaAboutMobile.html#visit" onclick="closeMobileMenu()" class="mt-gutter-sm inline-flex items-center justify-center bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">Liên hệ &amp; Ghé thăm</a>
+    </nav>
+  </dialog>
+
+  <!-- QUICK VIEW MODAL -->
+  <dialog id="quickview-dialog" class="bg-soft-white text-charcoal border border-light-outline-variant rounded-sm p-0 max-w-sm w-full shadow-xl backdrop:bg-charcoal/40 overflow-hidden">
+    <div id="quickview-content" class="flex flex-col"></div>
+  </dialog>
+
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-20 left-4 right-4 z-50 bg-soft-white text-charcoal border border-light-outline-variant rounded-sm shadow-lg p-gutter-md font-body text-body-sm"></div>
+
+  <script data-stitch-original-script="b3bfedf58e38dd0e===../../images/prod_juliet_rose.jpg|||8cdcdf2143eac1e8===../../images/prod_white_tulip.jpg|||7c74a5a4a2cc55e7===../../images/prod_garden_romance.jpg|||5aa2bdc7b7e8286f===../../images/prod_summer_bouquet.jpg|||a7395caa2efc2806===../../images/prod_ecuador_rose.jpg|||ae28ae3adaf061c4===../../images/shop_elegant_basket_td.jpg|||d647c92630352219===../../images/shop_peony_silk.jpg|||14a6bd12e8e3e9a5===../../images/shop_sympathy_wreath_std.jpg|||fef706ed1905903f===../../images/shop_sunflower_box.jpg|||8edc89d3d3d49d1b===../../images/shop_chrysanthemum_cream.jpg|||ca6f7ffcf6ebd3e3===../../images/shop_orchid_ceramic.jpg|||5a14196823e307fd===../../images/shop_opening_wreath_std.jpg|||8452adb6e6fbadd6===../../images/shop_vn_lotus_std.jpg|||60ea3c2e97f6d6f8===../../images/shop_vn_daisy_std.jpg|||54daf919ff7ba420===../../images/shop_vn_gerbera_std.jpg">
+    const PRODUCTS = [
+      { id: 1, name: 'Bó hoa hồng Juliet', price: 890000, badge: 'Bán chạy', style: 'Bó hoa', occasion: 'Sinh nhật', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBcp7FJTGoBjyw0_RTspUuGC3liTqOXjL9Cl6jyEUbwxrafMbDimhgrvDXC4dOxrN8EASjL4n3BPaf-8COJndjpcMO1OsvT5Kr5covSd7OzOU9SpwvFAVTC236WfrZUU8-indCfiaN9yaa_mmWqp7SXT9fUsCVEe77KSXUGXgk8XFyjiAYf3tPI4ePa0F6YEHPR2PWdJHmwSjBwQb1oLf8i0mbFZRAT4OZkTiWxB86ztRybwjZymuPIQ', desc: 'Hoa hồng Juliet cam đào phối lá khuynh diệp và giấy cotton kem.' },
+      { id: 2, name: 'Bó tulip trắng tinh khôi', price: 1250000, badge: 'Mới', style: 'Bó hoa', occasion: 'Kỷ niệm & Tình yêu', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDrBdThjsJSzHxJD_ZZu76eAVwWTztDJNfvpAZCU6L1tg9VIFmp7VjGHQfalYij23wpgB4aOE3k92eRjGDMJ0-yFZe9SdTx_g5U0DQVU2xG8BaKc8tTWLtAS2Rw1KWYdBwJ3KsQlSZY563KbTvEQxh9EOL1wHej55WfPpXraHW_drlwctBQ3Ybj205LbzI-42tlvG-HNKP4LHibyP8RRTHhqII66G_AXX-nlZyRkeUzh3H7AKrQfzXye68', desc: '15 cành tulip Hà Lan trắng muốt gói theo phong cách tối giản.' },
+      { id: 3, name: 'Hộp hoa Garden Romance', price: 1450000, badge: 'Bán chạy', style: 'Hộp hoa', occasion: 'Kỷ niệm & Tình yêu', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDzBmY8Mqdxnkbx_vfZvPSzxJ41U5lMd_Kb6gm2bLnJoXhMrv-Vhrcea_RAbFrOo2f2eNo3UP8o3ApbZvNRW7740a-_dbwmfkYQgHIU7wmg3sJCbqzX1FLMoTNMl30pQ9aDz5exJxcd6cJxbEIj8tRY0NecdTob5Wz1_U1Gxr9QjMqnmfeio52aPaxyMidPskSyGNb3IDDoRgtnc8pEPyiXb6gOreVTeDbAJiabjJeZlY3fS0a82cvOiaiFmA', desc: 'Hộp vải lanh sang trọng với hoa hồng vườn hồng phai và lá bạc.' },
+      { id: 4, name: 'Bó hoa mùa hè', price: 750000, badge: '', style: 'Bó hoa', occasion: 'Sinh nhật', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDRhLg6NzMw2WtuWvW7t23kB47SvLdXM7gbKtNPnD7AcdKbdRiQOplrcooLIDvKUeeTx-EVENQI_jz3bOkr2kLsl7IColWgV-saAJVDcM4VBL6QCn9Vbo7Qvk94Sz3gUkVKrxFk_qTG_60ozkCN_25ebwfBBX55NJP3Os4i2gCaVUa_WcwZLt5VK4OzSoQj5uo7FDW4z8_9nYjZg-RLKjF5nLIvRRJuT-SCNzICqDmBZVqkCPUxHxjpely-UdI', desc: 'Thiết kế bay bổng với cúc tana, hoa cosmos kem và tán lá xanh.' },
+      { id: 5, name: 'Bó hoa hồng Ecuador', price: 1650000, badge: '', style: 'Bó hoa', occasion: 'Chúc mừng', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA7vvnZj2Y5egxGohUe-dFcplI63ay-3Kl4u1oQvP-7cIddpy-o5sGuSXo5DlmHd4khAHU6YvrHRSves3LWjfNtWgIEMeQ1iwZsIL9iDoJXwz5Tzn0TFC5Ccp3wiGHWvzdimItCFahfv9LUDY0CLlcebm5atODYbgOuh3_INTGuIE6XQyvzdX1J1gtkG1zvIezosI7aBFPBtuMm2ylxrnD33tcGb8lNu7KB-WXr3exbUvFFuY_a9zujqS6D', desc: 'Hoa hồng Ecuador cánh dày màu kem phấn cùng hoa astilbe mềm mại.' },
+      { id: 6, name: 'Giỏ hoa thanh lịch', price: 1100000, badge: '', style: 'Giỏ hoa', occasion: 'Khai trương', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtr6PewqfHkYfagHP8jQl7aTDWWxjQPQkkISh40cXvJ6PIiPQ2LaWM1P955KcYq1qGYf8zpxxdKKeqnvae-ZF0mO0PQcvN-_ziG5rSCN4o4scisBfieFoBgHWMh-PPqyCHH9TZ5YJdTA-gTM819P-utHAYID56_YY33Dj0RuiPGl2z-mvjS8d1FRzvlOriY1EGMCaufVISj9yxR9pyoCC9RIM7mbVy92jQ8FTtLSU3iZC8fQHkmctiN5T9WWVUQYg', desc: 'Giỏ mây đan thủ công cắm cẩm tú cầu trắng, hồng kem và cành ô liu.' },
+      { id: 7, name: 'Bó mẫu đơn hồng phấn', price: 1550000, badge: 'Theo mùa', style: 'Bó hoa', occasion: 'Kỷ niệm & Tình yêu', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnbSGisIkNPnVOvU9-La2VhLJ7ADEhb5s6ZZ7B-9ubwpD-yvfJP-2rEktmofxIHodKPhFIiM2r3oSo_bDW96yOZQNRdGi0Z8FBnjoZ1r6nSHusRAZZLd1jLaVSdaZfAf33reZrgW0A6YYuS-3-rLHXiDv0T3xQwixzsQhGP9cVKJWMs0GJHLe0Lz7rgvofDWvAhmlDjriDpPp-8DIALGk5FAusvEYBb9NMA782khkvNuWkLd5JN6bAAw', desc: 'Hoa mẫu đơn cánh kép hồng phấn kết hợp hồng vườn kem, gói giấy lanh.' },
+      { id: 8, name: 'Vòng hoa chia buồn Bạch Liên', price: 2150000, badge: 'Trang nghiêm', style: 'Kệ / Vòng hoa', occasion: 'Chia buồn & Thăm hỏi', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCSF0rCwPD6dxtUJGgIQFG5g3JmkeMSkixfLsGX4LdRF0eEOVNi1cpARS-zLdk6bCrq9-jV6gGl6CM-TjvsGMfciYo0dtXri8-HMXhKqUsxLi5dK9yTCJY8WRkj4OPCExLxaVBjLeDvF7HN-s4W6Hb9gohpIFVmJgJEK3JUFy4qh_10CMM_U_kNEIOi20r4dyF27s91B-f0Nb4V-7AHSNnm_cjMXLP5eExTbZoP8_zR-C3q2OTMSdjvdEQAyFKcqTvLxw', desc: 'Vòng hoa chia buồn kết từ cúc trắng, hồng trắng và lan hồ điệp trắng.' },
+      { id: 9, name: 'Hộp hoa nắng mai', price: 950000, badge: '', style: 'Hộp hoa', occasion: 'Chúc mừng', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCi2v6Sm4VOLUI-6RSvU1Q1xkas3iBcY5krqL4bJWLNCgFRF3-G-XqPSLSrQ5XPwEZw87BXLjg7xA6sXKH6bg5E3m_z6r2CmeG7LEv2_ml_bp-t1pBkwvdAO5vhL_wurNVITHZRiC8Kk5iE1izxSN_AW2n57r_09ZRlF0GuuPFpBcj6PyVLma6yR5uCwmJ_esJ6bViz9t64YN9pxm5QPcgGJ5aemmDLViDPHlThDV58ccR2eQVsZaW_lO25wA', desc: 'Hộp vải lanh với hướng dương rực rỡ, cúc tana trắng và lá ô liu.' },
+      { id: 10, name: 'Bó cúc mẫu đơn kem', price: 980000, badge: 'Mới', style: 'Bó hoa', occasion: 'Sinh nhật', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbRErOIdJclXB_V4iz4C51act8Th45DSKDjqfiiPGhvR38rMdvriRZx6DprHM2oQfyp3H_65k3QFL7qww-0dftMY0Eh61i-Wi5RIMc809fgnzahVpWx3bNA27wB2ax_v71sQusd28Je3PjO-ADOxQGzp8S8b21_nnuLjXP2jeWu_VpQuQi1EYuEmdUXIp9LkoKx-dtbwz0JAAxGEPZu6055c_-mVoJIeeulrpUOd1kPs1s5PvqeVBXUEWdKnX2zv8v', desc: 'Cúc mẫu đơn kem phấn phối hồng trà và lá khuynh diệp.' },
+      { id: 11, name: 'Bình lan hồ điệp trắng', price: 1950000, badge: 'Đặc biệt', style: 'Bình gốm', occasion: 'Khai trương', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOY-yIH_r3Btul9s9rEdYRk9TY16kLi4JX0EbyEOBJ73DItPT3yc_-rpxg6iZi_nloQjPyr0CaG7NLUJ1JmeU727ik3alGLW-NMDQ9j9b_8lPyvddUG1mrF8mVcQh3j8Gu3N53gmkX0_n1l3ihDsnOJQbkhpUKBKKGwpGbruUHjZPZrjYxzoAiZuWOMBzx006DCBi9HwrqDSAWFj0eT1dza3Lkm7SvFJLLPf7s_fTYPLAnatsn7WV1oZTxqw', desc: 'Lan hồ điệp trắng phối rêu xanh trong chậu gốm mộc.' },
+      { id: 12, name: 'Vòng hoa khai trương Rạng Rỡ', price: 2450000, badge: 'Khai trương', style: 'Kệ / Vòng hoa', occasion: 'Khai trương', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC9vkwpnJR2WwEXuWR3vT8ovY2lwk6eVJNZz-rAEkxd-9C1yj33X49SkdR6pfUIb9uKf3wui0f3LNY8oxjrGEICuiTq-9bKe25OA2CSvk8GSV2kBRd9VxMdJl8ZUk6LAS5k7ncJOUFG4bzVS5QIbTCUPhabBF4_Ok0lYdWPXP9aAmr3jk11DTORbfWyJFY6er9Z2kq0v_oVMn8gofozZb_p3e7yulsVxO8J7gpLmzPLGlk3f9E4imxOjBQJoVMalA8', desc: 'Kệ vòng hoa khai trương với hồng cam đào, cẩm tú cầu kem và lá tươi.' },
+      { id: 13, name: 'Bó hoa sen hồng Đồng Tháp', price: 680000, badge: 'Hoa Việt', style: 'Bó hoa', occasion: 'Chúc mừng', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLn-7rQudDynSUkrTYj-erEh8_n1HBmh9G4HxoOZsG5nCmeViRtDweWmhMAUkzGctsht5DqT-K0ejlqMnH-uczwh-9YYZKmP8Xi-8ro0ppx9Nl6tgseyJXwAC_2P_DiLN83mLB1yWYR11Q2yEXklhokXATdVMCe7V5sAoCZDVY_4LegqwCHvJLWebCnSyU5B9YlRrAGO4grCV0IdDDG0etiILiOdWlrcNrJbl42BxkYeWcU1b09HbdJwOa', desc: 'Sen hồng Đồng Tháp thơm dịu cùng đài sen xanh, gói giấy kraft mộc.' },
+      { id: 14, name: 'Bình gốm cúc họa mi Đà Lạt', price: 790000, badge: 'Hoa Việt', style: 'Bình gốm', occasion: 'Sinh nhật', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAa6_lae5ydU68ydwF3kUFIWHbQSaakiWVnnroIshXZRAThkob_BgOiFhadWXtB8BIDuA9XWj5w_oypYTTdsxSM82OOaaElMMLi_T6T_MHRIpr7uTwn7ipkF7nEVBnc4Egtru9g9sgF42BQFfKPUMXnZUD2fHfhVFmc2h5qCJAQozPGgK9VKWOaTv3uKOSaaqnOefih5LeTBfHF1YgcbsBnxogrOKhX6PeIRtljlmJCftLu7wi164p1mDep', desc: 'Cúc họa mi trắng muốt từ Đà Lạt cắm tự nhiên trong bình gốm mộc.' },
+      { id: 15, name: 'Giỏ hoa đồng tiền & cát tường', price: 1050000, badge: 'Hoa Việt', style: 'Giỏ hoa', occasion: 'Khai trương', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDxpORLBbtTXLdlTBuHEIHwNcyekAGTuDgNzjJ3k4hvWL92YBwc0YpZ2qCwUoTmlJ9-heskqY2cZD-RRrKH9MdCgmVZ34ay0oQo_Z4eDEbk6mSCY1z7IiJrzebyf8bNqhXej3tNU4WVJICePzN31K8hboXL2sUvtYZXF0cyk2Z0KOoEmkxEe6WPjGOetVV92J8KATC_Lsg6ixNmP4xs6c8-CX10S6TcCArmZxXwyuzBjXJJnVTUgmDT4PZ9JA', desc: 'Đồng tiền cam phấn phối cát tường kem trong giỏ mây đan tay.' }
+    ];
+
+    const PAGE_SIZE = 6;
+    let currentPage = 1;
+    let activeStyle = 'Tất cả';
+    let activeOccasion = 'Tất cả';
+    let activePrice = 'all';
+    let activeSort = 'featured';
+    let cartCount = 2;
+
+    const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = PRODUCTS.filter(p => {
+        const matchStyle = activeStyle === 'Tất cả' || p.style === activeStyle;
+        const matchOcc = activeOccasion === 'Tất cả' || p.occasion === activeOccasion || (activeOccasion === 'Chia buồn & Thăm hỏi' && p.id === 2);
+        let matchPrice = true;
+        if (activePrice === 'under1m') matchPrice = p.price < 1000000;
+        if (activePrice === '1m-15m') matchPrice = p.price >= 1000000 && p.price <= 1500000;
+        if (activePrice === 'over15m') matchPrice = p.price > 1500000;
+        return matchStyle && matchOcc && matchPrice;
+      });
+
+      if (activeSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (activeSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      document.getElementById('catalog-count').textContent = filtered.length === 0
+        ? 'Hiển thị 0 thiết kế'
+        : `Hiển thị ${startIdx + 1}–${startIdx + pageItems.length} / ${filtered.length} thiết kế`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="bg-warm-ivory border border-light-outline-variant/60 rounded-xs p-gutter-xl text-center"><p class="font-body text-body-md text-light-on-surface-variant">Chưa có thiết kế khớp bộ lọc hiện tại.</p></div>`;
+        document.getElementById('pagination').innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = pageItems.map(p => `
+        <article class="bg-warm-ivory border border-light-outline-variant/50 rounded-xs overflow-hidden flex flex-col">
+          <div class="aspect-[4/5] overflow-hidden relative bg-light-surface-container">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+            ${p.badge ? `<span class="absolute top-3 left-3 bg-soft-white/95 text-charcoal px-2.5 py-1 rounded-xs font-label text-label-sm border border-light-outline-variant/50">${p.badge}</span>` : ''}
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant">${p.occasion}</span>
+                <span class="font-mono text-mono-sm text-light-primary">${p.style}</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-charcoal mt-0.5">${p.name}</h3>
+              <p class="font-body text-body-md text-light-primary tabular-nums mt-0.5">${formatVND(p.price)}</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="openQuickView(${p.id})" class="flex-1 border border-light-outline-variant text-charcoal py-2 rounded-sm font-label text-label-md">Xem nhanh</button>
+              <button type="button" onclick="addToCart('${p.name}')" class="flex-1 bg-light-primary text-light-on-primary py-2 rounded-sm font-label text-label-md">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const nav = document.getElementById('pagination');
+      if (totalPages <= 1) { nav.innerHTML = ''; return; }
+      nav.innerHTML = Array.from({ length: totalPages }, (_, idx) => {
+        const page = idx + 1;
+        const active = page === currentPage;
+        return `<button type="button" onclick="goToPage(${page})" class="w-9 h-9 rounded-sm font-label text-label-md tabular-nums ${active ? 'bg-light-primary text-light-on-primary' : 'bg-warm-ivory text-charcoal border border-light-outline-variant'}">${page}</button>`;
+      }).join('');
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function filterByOccasion(occ) {
+      activeOccasion = occ;
+      currentPage = 1;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === occ;
+        btn.className = isActive
+          ? 'filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary'
+          : 'filter-pill px-gutter-md py-2 rounded-full font-label text-label-sm bg-soft-white text-charcoal border border-light-outline-variant';
+      });
+      renderProducts();
+    }
+
+    function applyStyleFilter(val) { activeStyle = val; currentPage = 1; renderProducts(); }
+    function applyPriceFilter(val) { activePrice = val; currentPage = 1; renderProducts(); }
+    function applySortOrder(val) { activeSort = val; currentPage = 1; renderProducts(); }
+
+    function addToCart(name) {
+      cartCount++;
+      document.getElementById('cart-badge').textContent = cartCount;
+      showToast(`Đã thêm "${name}" vào giỏ hoa.`);
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('quickview-content').innerHTML = `
+        <div class="aspect-[4/3] bg-light-surface-container relative">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+          <button type="button" onclick="document.getElementById('quickview-dialog').close()" aria-label="Đóng" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-soft-white/90 text-charcoal flex items-center justify-center"><span class="material-symbols-outlined text-title-md">close</span></button>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">${p.occasion} · ${p.style}</span>
+          <h3 class="font-headline text-headline-sm text-charcoal">${p.name}</h3>
+          <p class="font-title text-title-md text-light-primary tabular-nums">${formatVND(p.price)}</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">${p.desc}</p>
+          <button type="button" onclick="addToCart('${p.name}'); document.getElementById('quickview-dialog').close();" class="mt-2 w-full bg-light-primary text-light-on-primary py-3 rounded-sm font-label text-label-md">Thêm vào giỏ hoa</button>
+        </div>
+      `;
+      document.getElementById('quickview-dialog').showModal();
+    }
+
+    function openMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      if (!dlg.open) dlg.showModal();
+      requestAnimationFrame(() => dlg.classList.add('is-open'));
+    }
+    function closeMobileMenu() {
+      const dlg = document.getElementById('mobile-menu-dialog');
+      dlg.classList.remove('is-open');
+      setTimeout(() => { if (dlg.open) dlg.close(); }, 320);
+    }
+    document.getElementById('mobile-menu-dialog').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeMobileMenu();
+    });
+    document.getElementById('mobile-menu-dialog').addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+    }
+
+    renderProducts();
+  
+    function scrollToPageTop() {
+      const startY = window.scrollY;
+      if (startY <= 0) return;
+      const duration = 680;
+      let startTime = null;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        const progress = Math.min((ts - startTime) / duration, 1);
+        window.scrollTo(0, startY * (1 - easeInOutCubic(progress)));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    (function initPageTop() {
+      const btn = document.getElementById('page-top-btn');
+      if (!btn) return;
+      const toggle = () => {
+        if (window.scrollY > 240) {
+          btn.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+          btn.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          btn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        }
+      };
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
+    })();
+</script>
+  <!-- PAGE TOP BUTTON -->
+  <button id="page-top-btn" type="button" onclick="scrollToPageTop()" aria-label="Lên đầu trang" title="Lên đầu trang" class="fixed bottom-20 right-4 z-40 w-10 h-10 rounded-full bg-soft-white/95 backdrop-blur-md text-light-primary border border-light-outline-variant shadow-md flex items-center justify-center opacity-0 translate-y-3 pointer-events-none hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-all duration-300">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+  </button>
+
+
+</body></html>
